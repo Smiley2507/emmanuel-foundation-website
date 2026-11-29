@@ -37,7 +37,7 @@ A modern, premium website for the Emmanuel Foundation - a Rwanda-based non-profi
 
 ### Prerequisites
 
-- Node.js 18+ 
+- Node.js 22+ (see `.nvmrc`)
 - npm, yarn, pnpm, or bun
 
 ### Installation

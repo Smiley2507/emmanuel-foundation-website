@@ -1,7 +1,8 @@
 'use client';
 
 import { useTranslations, useLocale } from 'next-intl';
-import { Link, usePathname, useRouter } from '@/lib/navigation';
+import Image from 'next/image';
+import { Link, usePathname } from '@/lib/navigation';
 import { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import { routing } from '@/i18n/routing';
@@ -80,7 +81,10 @@ export default function Header() {
                     <div className="flex justify-between items-center h-full">
                         {/* Logo */}
                         <Link href="/" className="flex items-center group">
-                            <img
+                            <Image
+                                width={1415}
+                                height={306}
+                                preload
                                 src={isTransparent ? "/logov3.png" : "/logov3-black.png"}
                                 alt="Jeannine and Emmanuel Foundation"
                                 className={cn(

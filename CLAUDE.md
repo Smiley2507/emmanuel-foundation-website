@@ -7,7 +7,8 @@ Marketing site for the Jeannine & Emmanuel Foundation (Rwanda non-profit). Next.
 ## Commands
 
 - `npm run dev` / `npm run build`: both pass `--webpack` on purpose (Turbopack is not used); keep the flag.
-- `npm run lint`: ESLint (flat config). There is no test suite; verify with `npm run build` and the dev server.
+- `npm run typecheck` / `npm run lint` / `npm run build`: what CI runs (`.github/workflows/ci.yml`); lint is currently clean (0 warnings), keep it that way. There is no test suite; verify UI changes on the dev server.
+- Node 22+ (`.nvmrc`, `engines`).
 - Copy `env.example` to `.env.local` for the Sanity and Flutterwave keys.
 
 ## Architecture
@@ -16,7 +17,7 @@ Marketing site for the Jeannine & Emmanuel Foundation (Rwanda non-profit). Next.
 - **Middleware** is `src/proxy.ts` (Next 16 renamed `middleware.ts` to `proxy.ts`). Its matcher excludes `api`, `_next`, `studio` and files with extensions; new non-localized routes must be added there.
 - **SEO metadata**: `src/lib/metadata.ts` builds localized title/description + canonical + hreflang (`pageMetadata`, or `metadataFor(namespace, path)` using `header_title`/`header_subtitle`). Client pages get it from a tiny server `layout.tsx` in their segment (see `about/layout.tsx`). Alt text and aria-labels live in the `A11y` messages namespace.
 - **Rendering**: the layout's `generateStaticParams` + `setRequestLocale` make pages static per locale; any new server page must call `setRequestLocale(locale)` too, or it falls back to dynamic rendering.
-- **Sanity**: Studio is embedded at `/studio` and loads `sanity.config.ts` with the schemas in root `sanity/schemaTypes/`. Site code uses `@/lib/sanity/*` only (client, `getImageUrl`, GROQ queries). Sanity fetches are wrapped to return `[]` on failure so the build works without Sanity env; keep that when adding fetches. Blog pages use ISR (60s revalidate).
+- **Sanity**: Studio is embedded at `/studio` and loads `sanity.config.ts` with the schemas in root `sanity/schemaTypes/`. Site code uses `@/lib/sanity/*` only (client, `getImageUrl`, GROQ queries, and `types.ts`, which must match the query projections; pass them as `client.fetch<T>`). All post listings render `components/blog/PostCard`. Sanity fetches are wrapped to return `[]` on failure so the build works without Sanity env; keep that when adding fetches. Blog pages use ISR (60s revalidate).
 - **Images**: use `next/image` with `fill` + `sizes` (parent must be `relative`). For `object-cover` images in tall containers, `sizes` must cover the cropped width, not just the viewport (see `HeroSlideshow`). `cdn.sanity.io` is allowed in `next.config.ts`.
 - **Donations**: `src/components/donate/` runs the Flutterwave client flow (`NEXT_PUBLIC_FLW_PUBLIC_KEY`); the success page (`donate/success/page.tsx`, a server component) verifies `transaction_id` + `tx_ref` with Flutterwave via `verifyDonation` in `src/lib/flutterwave.ts` (`FLW_SECRET_KEY`) before thanking the donor. Nothing is persisted. Amounts are in RWF.
 - **Accessibility conventions**: CTA links put the `btn-*` class on the `Link` itself (never a `<button>` inside a link). Framer animations respect reduced motion via `<MotionConfig reducedMotion="user">` in the layout. The contact form posts to FormSubmit's AJAX endpoint and shows the result inline (`contact/page.tsx`).

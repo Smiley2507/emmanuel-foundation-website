@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion';
 import { XCircle, RotateCcw, Mail } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/lib/navigation';
 
 export default function DonateCancelPage() {
     const t = useTranslations('Donate');

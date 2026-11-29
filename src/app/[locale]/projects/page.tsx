@@ -50,7 +50,7 @@ export default function ProjectsPage() {
         },
     ];
 
-    const getProgramData = (p: any) => ({
+    const getProgramData = (p: { key: string; activityCount: number; image: string }) => ({
         title: t(`${p.key}_title`),
         description: t(`${p.key}_desc`),
         activities: Array.from({ length: p.activityCount }, (_, i) => t(`${p.key}_act${i + 1}`)),

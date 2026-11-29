@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations, useLocale } from 'next-intl';
+import Image from 'next/image';
 import { Link, usePathname } from '@/lib/navigation';
 import { routing } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
@@ -19,7 +20,9 @@ export default function Footer() {
                     {/* Brand Section */}
                     <div className="space-y-6 lg:pr-8">
                         <Link href="/" className="inline-block">
-                            <img
+                            <Image
+                                width={1415}
+                                height={306}
                                 src="/logov3.png"
                                 alt="Jeannine and Emmanuel Foundation"
                                 className="h-12 w-auto"

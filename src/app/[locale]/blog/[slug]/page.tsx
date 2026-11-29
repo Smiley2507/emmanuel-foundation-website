@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { PageHeader } from '@/components/layout/PageHeader';
 import { Calendar, User, ArrowLeft } from 'lucide-react';
 import { Link } from '@/lib/navigation';
 import { client } from '@/lib/sanity/client';
@@ -10,6 +9,8 @@ import { ReadingProgress } from '@/components/blog/ReadingProgress';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { formatDate } from '@/lib/utils';
+import { PostCard } from '@/components/blog/PostCard';
+import type { Post, PostSummary } from '@/lib/sanity/types';
 import { pageMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
 
@@ -20,12 +21,12 @@ interface BlogPostPageProps {
 }
 
 async function getPost(slug: string) {
-    const post = await client.fetch(postQuery, { slug }, { next: { revalidate: 60 } });
+    const post = await client.fetch<Post | null>(postQuery, { slug }, { next: { revalidate: 60 } });
     return post;
 }
 
 async function getRelatedPosts(postId: string, categories: string[]) {
-    const posts = await client.fetch(
+    const posts = await client.fetch<PostSummary[]>(
         relatedPostsQuery,
         { postId, categories },
         { next: { revalidate: 60 } }
@@ -66,7 +67,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     }
 
     const categorySlug = post.categories?.[0]?.slug?.current;
-    let relatedPosts = [];
+    let relatedPosts: PostSummary[] = [];
     
     if (categorySlug) {
         try {
@@ -150,30 +151,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                         <h2 className="h2 mb-16 text-center text-[var(--color-primary)]">{t('related')}</h2>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-                            {relatedPosts.map((relatedPost: any) => (
-                                <Link key={relatedPost._id} href={`/blog/${relatedPost.slug.current}`} className="group">
-                                    <div className="ui-card h-full">
-                                        <div className="relative aspect-[16/9] overflow-hidden">
-                                            {relatedPost.mainImage?.asset ? (
-                                                <Image
-                                                    fill
-                                                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                                                    src={getImageUrl(relatedPost.mainImage, 600)}
-                                                    alt={relatedPost.mainImage.alt || relatedPost.title}
-                                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                                />
-                                            ) : (
-                                                <div className="w-full h-full bg-[var(--color-primary-light)]" />
-                                            )}
-                                        </div>
-                                        <div className="p-6">
-                                            <h3 className="h4 text-[var(--color-text-primary)] mb-2 group-hover:text-[var(--color-primary-vibrant)] transition-colors">
-                                                {relatedPost.title}
-                                            </h3>
-                                            <p className="text-sm text-[var(--color-text-secondary)] opacity-70">{formatDate(relatedPost.publishedAt, locale)}</p>
-                                        </div>
-                                    </div>
-                                </Link>
+                            {relatedPosts.map((relatedPost) => (
+                                <PostCard key={relatedPost._id} post={relatedPost} locale={locale} />
                             ))}
                         </div>
                     </div>
