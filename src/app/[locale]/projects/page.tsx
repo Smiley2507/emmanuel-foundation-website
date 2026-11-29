@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
 import { Link } from '@/lib/navigation';
@@ -62,8 +63,10 @@ export default function ProjectsPage() {
             <section className="bg-[var(--color-primary)] relative overflow-hidden">
                 <div className="absolute rounded-full blur-[140px] opacity-40 mix-blend-screen pointer-events-none z-0 bg-[var(--color-primary-light)] top-[-20%] left-[10%] w-[600px] h-[600px]" />
                 <div className="flex flex-col lg:flex-row-reverse relative z-10">
-                    <div className="w-full lg:w-1/2 min-h-[480px]">
-                        <img
+                    <div className="relative w-full lg:w-1/2 min-h-[480px]">
+                        <Image
+                            fill
+                            sizes="(min-width: 1024px) 50vw, 150vw"
                             src="/images/projects-intro.jpg"
                             alt="JEF youth football programme with staff and community members"
                             className="w-full h-full object-cover"
@@ -92,7 +95,9 @@ export default function ProjectsPage() {
                         <section key={programmeData.title} className="bg-[var(--color-bg-white)] border-b border-gray-200">
                             <div className={`flex flex-col lg:flex-row ${isEven ? '' : 'lg:flex-row-reverse'}`}>
                                 <div className="w-full lg:w-1/2 min-h-[480px] lg:border-x border-gray-100 overflow-hidden relative group">
-                                    <img
+                                    <Image
+                                        fill
+                                        sizes="(min-width: 1024px) 50vw, 150vw"
                                         src={programmeData.image}
                                         alt={programmeData.title}
                                         className="w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
@@ -181,7 +186,9 @@ export default function ProjectsPage() {
                                     </p>
                                 </div>
                                 <div className="relative aspect-[4/5] lg:aspect-auto lg:h-[600px] rounded-[24px] overflow-hidden group shadow-2xl">
-                                    <img
+                                    <Image
+                                        fill
+                                        sizes="(min-width: 1024px) 900px, 190vw"
                                         src="/images/project-impact-bw.jpg"
                                         alt="Community gathering at a JEF sports tournament in Rwanda"
                                         className="w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-110"
@@ -201,7 +208,9 @@ export default function ProjectsPage() {
                         <AnimateOnScroll variants={fadeUp}>
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-[64px] items-center">
                                 <div className="relative aspect-[4/5] lg:aspect-auto lg:h-[600px] rounded-[24px] overflow-hidden group shadow-2xl order-2 lg:order-1">
-                                    <img
+                                    <Image
+                                        fill
+                                        sizes="(min-width: 1024px) 900px, 190vw"
                                         src="/images/project-community-program.jpg"
                                         alt="JEF staff with youth football team at a community programme"
                                         className="w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-110"

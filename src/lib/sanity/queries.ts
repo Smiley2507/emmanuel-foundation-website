@@ -66,7 +66,7 @@ export const postQuery = groq`*[_type == "blogPost" && slug.current == $slug][0]
 
 // Get all post slugs for static generation
 export const postPathsQuery = groq`*[_type == "blogPost" && defined(slug.current)][]{
-  "params": { "slug": slug.current }
+  "slug": slug.current
 }`
 
 // Get featured posts (latest 3)

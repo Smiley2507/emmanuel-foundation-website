@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Calendar, User, ArrowLeft } from 'lucide-react';
 import { Link } from '@/lib/navigation';
@@ -7,12 +8,12 @@ import { getImageUrl } from '@/lib/sanity/image';
 import { PortableText } from '@/components/blog/PortableText';
 import { ReadingProgress } from '@/components/blog/ReadingProgress';
 import { notFound } from 'next/navigation';
+import { setRequestLocale } from 'next-intl/server';
 
-export const dynamic = 'force-dynamic';
 export const revalidate = 60;
 
 interface BlogPostPageProps {
-    params: Promise<{ slug: string }>;
+    params: Promise<{ locale: string; slug: string }>;
 }
 
 async function getPost(slug: string) {
@@ -41,12 +42,17 @@ function formatDate(dateString: string) {
 }
 
 export async function generateStaticParams() {
-    const paths = await client.fetch(postPathsQuery);
-    return paths;
+    try {
+        return await client.fetch(postPathsQuery);
+    } catch (error) {
+        console.error('Error fetching post slugs:', error);
+        return []; // pages then render on first request
+    }
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
-    const { slug } = await params;
+    const { locale, slug } = await params;
+    setRequestLocale(locale);
     let post;
     try {
         post = await getPost(slug);
@@ -119,7 +125,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     {/* Featured Image */}
                     {post.mainImage?.asset && (
                         <div className="relative aspect-[21/9] rounded-[var(--radius-ui)] overflow-hidden mb-16 shadow-lg border border-gray-100">
-                            <img
+                            <Image
+                                fill
+                                sizes="(min-width: 1024px) 1000px, 100vw"
+                                preload
                                 src={getImageUrl(post.mainImage, 1200)}
                                 alt={post.mainImage.alt || post.title}
                                 className="w-full h-full object-cover"
@@ -156,7 +165,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                                     <div className="ui-card h-full">
                                         <div className="relative aspect-[16/9] overflow-hidden">
                                             {relatedPost.mainImage?.asset ? (
-                                                <img
+                                                <Image
+                                                    fill
+                                                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                                                     src={getImageUrl(relatedPost.mainImage, 600)}
                                                     alt={relatedPost.mainImage.alt || relatedPost.title}
                                                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

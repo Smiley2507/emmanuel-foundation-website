@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { Link } from '@/lib/navigation';
 import { AnimateOnScroll } from '@/components/AnimateOnScroll';
 import { slideInLeft, slideInRight } from '@/lib/animations';
@@ -18,11 +19,12 @@ export function MissionSection() {
                     {/* Collage Image Left */}
                     <AnimateOnScroll variants={slideInLeft}>
                         <div className="relative w-full h-[340px] sm:h-[420px] lg:h-[520px] rounded-[var(--radius-ui)] overflow-hidden">
-                            <img
-                                src="/jef-collage.png"
+                            <Image
+                                fill
+                                sizes="(min-width: 1024px) 50vw, 100vw"
+                                src="/jef-collage.webp"
                                 alt="Jeannine and Emmanuel Foundation — community impact collage"
                                 className="w-full h-full object-cover"
-                                loading="eager"
                             />
                         </div>
                     </AnimateOnScroll>
@@ -70,7 +72,9 @@ export function MissionSection() {
                     {/* Image Right */}
                     <AnimateOnScroll variants={slideInRight}>
                         <div className="relative h-[280px] lg:h-[480px] rounded-[var(--radius-ui)] overflow-hidden w-full order-1 lg:order-2">
-                            <img
+                            <Image
+                                fill
+                                sizes="(min-width: 1024px) 50vw, 100vw"
                                 src="/images/mission-community.jpg"
                                 alt="JEF team member presenting the foundation's community mission"
                                 className="w-full h-full object-cover"

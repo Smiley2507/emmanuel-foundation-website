@@ -1,8 +1,9 @@
 'use client';
 
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { Link } from '@/lib/navigation';
-import { urlFor } from '@/sanity/lib/image';
+import { getImageUrl } from '@/lib/sanity/image';
 import { staggerContainer, fadeUp } from '@/lib/animations';
 import { useTranslations } from 'next-intl';
 
@@ -83,10 +84,12 @@ export function BlogPreview({ posts }: BlogPreviewProps) {
                             className="ui-card h-full"
                         >
                             <Link href={`/blog/${post.slug.current}`} className="flex flex-col h-full">
-                                <div className="aspect-[16/9] overflow-hidden">
+                                <div className="relative aspect-[16/9] overflow-hidden">
                                     {post.mainImage ? (
-                                        <img
-                                            src={urlFor(post.mainImage).url()}
+                                        <Image
+                                            fill
+                                            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                                            src={getImageUrl(post.mainImage, 800)}
                                             alt={post.title}
                                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                         />

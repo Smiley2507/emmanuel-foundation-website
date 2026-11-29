@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
 import { Calendar, ArrowRight } from 'lucide-react';
@@ -5,6 +6,7 @@ import { Link } from '@/lib/navigation';
 import { client } from '@/lib/sanity/client';
 import { postsQuery } from '@/lib/sanity/queries';
 import { getImageUrl } from '@/lib/sanity/image';
+import { setRequestLocale } from 'next-intl/server';
 
 // TypeScript interface for blog post
 interface BlogPost {
@@ -31,8 +33,13 @@ interface BlogPost {
 }
 
 async function getPosts(): Promise<BlogPost[]> {
-    const posts = await client.fetch(postsQuery, {}, { next: { revalidate: 60 } });
-    return posts || [];
+    try {
+        const posts = await client.fetch(postsQuery, {}, { next: { revalidate: 60 } });
+        return posts || [];
+    } catch (error) {
+        console.error('Error fetching posts:', error);
+        return [];
+    }
 }
 
 function formatDate(dateString: string) {
@@ -44,7 +51,8 @@ function formatDate(dateString: string) {
     });
 }
 
-export default async function BlogPage() {
+export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
+    setRequestLocale((await params).locale);
     const posts = await getPosts();
 
     return (
@@ -73,7 +81,9 @@ export default async function BlogPage() {
                                     <Link href={`/blog/${post.slug.current}`} className="flex flex-col h-full">
                                         <div className="relative aspect-[16/9] overflow-hidden">
                                             {post.mainImage?.asset ? (
-                                                <img
+                                                <Image
+                                                    fill
+                                                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                                                     src={getImageUrl(post.mainImage, 800)}
                                                     alt={post.mainImage.alt || post.title}
                                                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"

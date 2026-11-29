@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { staggerContainer, fadeUp } from '@/lib/animations';
 import { useTranslations } from 'next-intl';
@@ -73,7 +74,9 @@ export function TeamSection() {
                             className="group flex flex-col items-center"
                         >
                             <div className="w-full aspect-[4/5] overflow-hidden rounded-[var(--radius-ui)] mb-[24px] relative shadow-sm group-hover:shadow-md transition-shadow">
-                                <img
+                                <Image
+                                    fill
+                                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                                     src={member.image}
                                     alt={member.name}
                                     className="w-full h-full object-cover transition-all duration-700 hover:scale-[1.05]"

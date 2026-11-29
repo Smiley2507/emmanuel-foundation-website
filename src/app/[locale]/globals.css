@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-sans: "DM Sans", Inter, Arial, sans-serif;
+  --font-heading: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), Arial, sans-serif;
 
 	/* Colors - Modern Minimalist Blue */
 	--color-primary: #1e3a8a; /* Deep Navy */

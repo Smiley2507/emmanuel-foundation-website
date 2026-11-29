@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import { Play } from 'lucide-react';
 
@@ -23,8 +24,9 @@ export function VideoFeature({
     return (
         <section className="py-[96px] bg-[var(--color-bg-dark)] relative overflow-hidden isolate">
             <div className="absolute inset-0 opacity-30">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
+                    fill
+                    sizes="100vw"
                     src={posterImage}
                     alt=""
                     className="w-full h-full object-cover blur-[2px] scale-105"
@@ -45,16 +47,18 @@ export function VideoFeature({
 
                 <div className="relative max-w-[1080px] mx-auto">
                     <div className="hidden lg:block absolute -left-[54px] top-[68px] h-[58%] w-[148px] overflow-hidden rounded-[var(--radius-ui)] border border-white/10 opacity-45 shadow-2xl shadow-black/30">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <Image
+                            fill
+                            sizes="148px"
                             src="/images/mission-community.jpg"
                             alt=""
                             className="h-full w-full object-cover"
                         />
                     </div>
                     <div className="hidden lg:block absolute -right-[54px] bottom-[92px] h-[46%] w-[148px] overflow-hidden rounded-[var(--radius-ui)] border border-white/10 opacity-45 shadow-2xl shadow-black/30">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <Image
+                            fill
+                            sizes="148px"
                             src="/images/about-community-event.jpg"
                             alt=""
                             className="h-full w-full object-cover"
@@ -79,8 +83,9 @@ export function VideoFeature({
                                     className="group absolute inset-0 w-full h-full cursor-pointer"
                                     aria-label={iframeTitle}
                                 >
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img
+                                    <Image
+                                        fill
+                                        sizes="(min-width: 1080px) 1080px, 100vw"
                                         src={posterImage}
                                         alt=""
                                         className="w-full h-full object-cover transition duration-700 group-hover:scale-[1.025]"

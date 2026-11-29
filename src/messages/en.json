@@ -313,6 +313,8 @@
         "success_desc": "Your donation has been received and will directly support our programmes in Rusizi District.",
         "success_btn_home": "Return to Home",
         "success_btn_another": "Make Another Donation",
+        "unverified_title": "We're Confirming Your Donation",
+        "unverified_desc": "We could not confirm your payment yet. If you were charged, it will be confirmed shortly. Please contact us if you have any questions.",
         "cancel_title": "Payment Cancelled",
         "cancel_desc": "Your payment was not completed. No charges were made. You can try again anytime.",
         "cancel_btn_retry": "Try Again",

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from '@/lib/navigation';
@@ -76,11 +77,13 @@ export default function HeroSlideshow() {
                     transition={{ duration: 1.4, ease: 'easeOut' }}
                     className="absolute inset-0"
                 >
-                    <img
+                    <Image
+                        fill
+                        sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
+                        preload
                         src={SLIDES[current].src}
                         alt={SLIDES[current].alt}
                         className="h-full w-full object-cover"
-                        loading="eager"
                     />
                     <div
                         className="absolute inset-0 pointer-events-none"

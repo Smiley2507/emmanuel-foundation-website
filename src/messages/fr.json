@@ -314,6 +314,8 @@
         "success_desc": "Votre don a bien été reçu et soutiendra directement nos programmes dans le district de Rusizi.",
         "success_btn_home": "Retour à l'accueil",
         "success_btn_another": "Faire un autre don",
+        "unverified_title": "Nous confirmons votre don",
+        "unverified_desc": "Nous n'avons pas encore pu confirmer votre paiement. Si vous avez été débité, il sera confirmé sous peu. N'hésitez pas à nous contacter pour toute question.",
         "cancel_title": "Paiement annulé",
         "cancel_desc": "Votre paiement n'a pas été complété. Aucun frais n'a été prélevé. Vous pouvez réessayer à tout moment.",
         "cancel_btn_retry": "Réessayer",

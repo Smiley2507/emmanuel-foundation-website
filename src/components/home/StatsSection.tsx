@@ -42,8 +42,8 @@ export default function StatsSection() {
                             variants={fadeUp}
                             className="flex flex-col items-center lg:items-start text-center lg:text-left"
                         >
-                            <span className="text-[40px] md:text-[56px] lg:text-[64px] font-fraunces font-bold text-[var(--color-primary-vibrant)] leading-none mb-3 tracking-tighter">
-                                {stat.label_prefix && <span className="text-[15px] align-top mt-2 inline-block mr-1 opacity-60 font-fraunces">{stat.label_prefix}</span>}
+                            <span className="text-[40px] md:text-[56px] lg:text-[64px] font-heading font-bold text-[var(--color-primary-vibrant)] leading-none mb-3 tracking-tighter">
+                                {stat.label_prefix && <span className="text-[15px] align-top mt-2 inline-block mr-1 opacity-60 font-heading">{stat.label_prefix}</span>}
                                 <CountUp end={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
                             </span>
                             <span className="text-[12px] font-bold uppercase tracking-wider text-[var(--color-text-secondary)] opacity-80 max-w-[200px]">

@@ -312,6 +312,8 @@
         "success_desc": "Inkunga yawe twayakiriye kandi izafasha mu mishinga yacu yo mu Karere ka Rusizi.",
         "success_btn_home": "Subira ku rupapuro rwa mbere",
         "success_btn_another": "Tanga indi nkunga",
+        "unverified_title": "Turimo kwemeza inkunga yawe",
+        "unverified_desc": "Ntiturabasha kwemeza ubwishyu bwawe. Niba amafaranga yakuweho, buraza kwemezwa vuba. Twandikire niba ufite ikibazo.",
         "cancel_title": "Kwishyura bihagaritswe",
         "cancel_desc": "Kwishyura kwawe ntibyagezweho. Nta mafaranga yakuweho. Urashobora kongera kugerageza igihe icyo ari cyo cyose.",
         "cancel_btn_retry": "Ongera ugerageze",

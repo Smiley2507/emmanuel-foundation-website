@@ -22,16 +22,19 @@ export default function FlutterwavePaymentForm({
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
+  // "EF-" prefix is checked server-side in src/lib/flutterwave.ts
+  const newTxRef = () => `EF-${crypto.randomUUID()}`;
+  const [txRef, setTxRef] = useState(newTxRef);
 
-  // Map our internal IDs to Flutterwave payment options
+  // Map our internal IDs to Flutterwave payment options (charges are in RWF, so Rwanda MoMo only)
   const paymentOptionsMap = {
     card: 'card',
-    momo: 'mobilemoneyrwanda,mobilemoneyghana,mobilemoneyuganda,mobilemoneyzambia',
+    momo: 'mobilemoneyrwanda',
   };
 
   const config = {
     public_key: process.env.NEXT_PUBLIC_FLW_PUBLIC_KEY || '',
-    tx_ref: `EF-${Date.now()}-${Math.floor(Math.random() * 1000000)}`,
+    tx_ref: txRef,
     amount: amount || 0,
     currency: 'RWF',
     payment_options: paymentOptionsMap[paymentMethod],
@@ -43,7 +46,7 @@ export default function FlutterwavePaymentForm({
     customizations: {
       title: t('header_title'),
       description: t('impact_label'),
-      logo: 'https://emmanuelfoundation.org/logo.png', // Update with real logo later
+      logo: 'https://www.jef-foundation.org/logov3.png',
     },
   };
 
@@ -57,10 +60,13 @@ export default function FlutterwavePaymentForm({
 
     handleFlutterPayment({
       callback: (response) => {
-        console.log('Flutterwave Response:', response);
         if (response.status === 'successful' || response.status === 'completed') {
-          // In a real app, you would verify this on the server here
-          router.push(`/${locale}/donate/success?tx_ref=${response.tx_ref}`);
+          // The success page re-verifies this with Flutterwave on the server
+          const query = new URLSearchParams({
+            transaction_id: String(response.transaction_id),
+            tx_ref: response.tx_ref,
+          });
+          router.push(`/${locale}/donate/success?${query}`);
         } else {
           router.push(`/${locale}/donate/cancel`);
         }
@@ -69,6 +75,7 @@ export default function FlutterwavePaymentForm({
       },
       onClose: () => {
         setIsProcessing(false);
+        setTxRef(newTxRef()); // Flutterwave needs a fresh tx_ref per attempt
       },
     });
   };
