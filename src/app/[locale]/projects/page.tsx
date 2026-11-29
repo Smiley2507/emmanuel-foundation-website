@@ -5,7 +5,6 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
 import { Link } from '@/lib/navigation';
 import { AnimateOnScroll } from '@/components/AnimateOnScroll';
-import { FocusAreas } from '@/components/home/FocusAreas';
 import { slideInLeft, slideInRight, fadeUp } from '@/lib/animations';
 import { useTranslations } from 'next-intl';
 
@@ -87,9 +86,6 @@ export default function ProjectsPage() {
                     </div>
                 </div>
             </section>
-
-            {/* Overview: jump to any programme */}
-            <FocusAreas showHeading={false} />
 
             {/* All 7 Programmes */}
             <div className="flex flex-col border-t border-gray-200">

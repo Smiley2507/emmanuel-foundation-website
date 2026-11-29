@@ -9,7 +9,7 @@ import { useTranslations } from 'next-intl';
 const ICONS = [Heart, Leaf, GraduationCap, Droplets, HeartPulse, Users, Trophy];
 
 // All 7 programmes; each card links to its section on the Programs page (#p1…#p7).
-export function FocusAreas({ showHeading = true }: { showHeading?: boolean }) {
+export function FocusAreas() {
     const t = useTranslations('FocusAreas');
 
     const focusAreas = ICONS.map((icon, i) => ({
@@ -22,7 +22,7 @@ export function FocusAreas({ showHeading = true }: { showHeading?: boolean }) {
     return (
         <section className="py-[96px] bg-[var(--color-bg-white)]">
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                {showHeading && <motion.div
+                <motion.div
                     initial={{ y: 20, opacity: 0 }}
                     whileInView={{ y: 0, opacity: 1 }}
                     transition={{ duration: 0.6 }}
@@ -31,7 +31,7 @@ export function FocusAreas({ showHeading = true }: { showHeading?: boolean }) {
                 >
                     <span className="overline-label">{t('top_label')}</span>
                     <h2 className="h2 text-[var(--color-text-primary)] mt-2">{t('top_title')}</h2>
-                </motion.div>}
+                </motion.div>
 
                 <motion.div 
                     initial="hidden"
