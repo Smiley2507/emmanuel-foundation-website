@@ -253,10 +253,8 @@ export default function AboutPage() {
                         {t('cta_desc')}
                     </p>
                     <div>
-                        <Link href="/donate">
-                            <button className="btn-inverse">
-                                {t('cta_btn')}
-                            </button>
+                        <Link href="/donate" className="btn-inverse">
+                            {t('cta_btn')}
                         </Link>
                     </div>
                 </div>

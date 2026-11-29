@@ -283,7 +283,10 @@
         "form_subject_opt5": "Général",
         "form_message": "Votre message",
         "form_message_ph": "Comment pouvons-nous vous aider ?",
-        "form_btn": "Envoyer le message"
+        "form_btn": "Envoyer le message",
+        "form_sending": "Envoi…",
+        "form_sent": "Merci ! Votre message a bien été envoyé. Nous vous répondrons bientôt.",
+        "form_error": "Désolé, votre message n'a pas pu être envoyé. Veuillez réessayer ou nous écrire à info@jef-foundation.org."
     },
     "Donate": {
         "header_title": "Faire un Don",
@@ -362,6 +365,9 @@
         "projects_alt_program": "L'équipe de JEF avec une équipe de football de jeunes lors d'un programme communautaire",
         "mission_alt_collage": "Collage sur l'impact communautaire : enfants en train de lire, coopérative de femmes et plantation d'un jeune plant",
         "mission_alt_team": "Un membre de l'équipe de JEF présente la mission communautaire de la fondation",
-        "donate_alt": "Enfants dans une communauté"
+        "skip_to_content": "Aller au contenu principal",
+        "menu": "Menu",
+        "pause_slideshow": "Mettre le diaporama en pause",
+        "play_slideshow": "Lire le diaporama"
     }
 }

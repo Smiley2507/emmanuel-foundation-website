@@ -122,7 +122,7 @@ export default function ProjectsPage() {
                                                 viewport={{ once: true }}
                                                 className="bg-[var(--color-bg-light)] p-[32px] rounded-[var(--radius-ui)] border border-[var(--color-border)]"
                                             >
-                                                <h4 className="overline-label mb-[16px]">{t('activities_label')}</h4>
+                                                <h3 className="overline-label mb-[16px]">{t('activities_label')}</h3>
                                                 <ul className="space-y-[16px]">
                                                     {programmeData.activities.map((activity) => (
                                                         <li key={activity} className="flex items-start text-[16px] text-[var(--color-text-secondary)] font-medium">
@@ -248,15 +248,11 @@ export default function ProjectsPage() {
                                 <p className="body-large text-white/60 max-w-[600px]">{t('rusizi_cta_desc')}</p>
                             </div>
                             <div className="flex flex-col sm:flex-row gap-[24px]">
-                                <Link href="/donate">
-                                    <button className="btn-primary px-[48px] py-[20px] text-[18px] w-full sm:w-auto">
-                                        {t('btn_support')}
-                                    </button>
+                                <Link href="/donate" className="btn-primary px-[48px] py-[20px] text-[18px] w-full sm:w-auto">
+                                    {t('btn_support')}
                                 </Link>
-                                <Link href="/contact">
-                                    <button className="btn-ghost text-white border-white/30 hover:bg-white/10 px-[48px] py-[20px] text-[18px] w-full sm:w-auto">
-                                        {t('btn_partner')}
-                                    </button>
+                                <Link href="/contact" className="btn-ghost text-white border-white/30 hover:bg-white/10 px-[48px] py-[20px] text-[18px] w-full sm:w-auto">
+                                    {t('btn_partner')}
                                 </Link>
                             </div>
                         </div>
@@ -273,10 +269,8 @@ export default function ProjectsPage() {
                         {t('cta_desc')}
                     </p>
                     <div>
-                        <Link href="/donate">
-                            <button className="btn-inverse">
-                                {t('cta_btn')}
-                            </button>
+                        <Link href="/donate" className="btn-inverse">
+                            {t('cta_btn')}
                         </Link>
                     </div>
                 </div>

@@ -31,7 +31,7 @@ export default function PaymentMethodSelector({ selected, onChange }: PaymentMet
 
   return (
     <div>
-      <h4 className="overline-label mb-[16px]">{t('method_title')}</h4>
+      <h3 className="overline-label mb-[16px]">{t('method_title')}</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-[12px]">
         {methods.map((method) => {
           const isSelected = selected === method.id;
@@ -40,6 +40,7 @@ export default function PaymentMethodSelector({ selected, onChange }: PaymentMet
               key={method.id}
               type="button"
               onClick={() => onChange(method.id)}
+              aria-pressed={isSelected}
               whileTap={{ scale: 0.98 }}
               className={`relative flex flex-col items-center gap-[12px] p-[20px] rounded-[var(--radius-ui)] border-2 transition-all duration-300 cursor-pointer text-center ${
                 isSelected

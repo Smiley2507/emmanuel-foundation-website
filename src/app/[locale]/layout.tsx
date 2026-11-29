@@ -8,6 +8,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { routing } from '@/i18n/routing';
 import { notFound } from 'next/navigation';
+import { MotionConfig } from 'framer-motion';
 
 const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap' });
 const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', display: 'swap' });
@@ -76,6 +77,7 @@ export default async function RootLayout(props: {
   // Providing all messages to the client
   // side is the easiest way to get started
   const messages = await getMessages();
+  const a = await getTranslations('A11y');
 
   return (
     <html lang={locale} className={`${fraunces.variable} ${dmSans.variable}`}>
@@ -86,12 +88,20 @@ export default async function RootLayout(props: {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:text-[var(--color-primary)] focus:px-4 focus:py-2 focus:rounded-[var(--radius-ui)] focus:shadow-lg"
+        >
+          {a('skip_to_content')}
+        </a>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <Header />
-          <main className="min-h-screen">
-            {props.children}
-          </main>
-          <Footer />
+          <MotionConfig reducedMotion="user">
+            <Header />
+            <main id="main-content" className="min-h-screen">
+              {props.children}
+            </main>
+            <Footer />
+          </MotionConfig>
         </NextIntlClientProvider>
       </body>
     </html>

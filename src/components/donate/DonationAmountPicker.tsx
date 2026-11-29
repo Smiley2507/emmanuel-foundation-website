@@ -37,6 +37,7 @@ export default function DonationAmountPicker({
             key={amount}
             type="button"
             onClick={() => onAmountSelect(amount)}
+            aria-pressed={selectedAmount === amount}
             className={`py-[14px] px-[12px] rounded-[var(--radius-ui)] font-bold text-[16px] transition-all duration-300 border cursor-pointer ${
               selectedAmount === amount
                 ? 'bg-[var(--color-primary-vibrant)] text-white border-[var(--color-primary-vibrant)] shadow-md'

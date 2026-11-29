@@ -13,7 +13,7 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self' https://*.sanity.io https://*.flutterwave.com${isDev ? ' ws:' : ''}`,
+  `connect-src 'self' https://*.sanity.io https://*.flutterwave.com https://formsubmit.co${isDev ? ' ws:' : ''}`,
   "frame-src https://*.flutterwave.com https://www.youtube.com https://www.youtube-nocookie.com",
   "form-action 'self' https://formsubmit.co",
   "frame-ancestors 'self'",

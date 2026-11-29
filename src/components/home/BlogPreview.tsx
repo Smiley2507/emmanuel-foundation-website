@@ -63,10 +63,8 @@ export function BlogPreview({ posts }: BlogPreviewProps) {
                         transition={{ duration: 0.8 }}
                         viewport={{ once: true }}
                     >
-                        <Link href="/blog">
-                            <button className="btn-ghost">
-                                {t('btn_view')}
-                            </button>
+                        <Link href="/blog" className="btn-ghost">
+                            {t('btn_view')}
                         </Link>
                     </motion.div>
                 </div>
@@ -108,9 +106,9 @@ export function BlogPreview({ posts }: BlogPreviewProps) {
                                             </span>
                                         </div>
                                     )}
-                                    <h4 className="h4 text-[var(--color-text-primary)] mb-[16px]">
+                                    <h3 className="h4 text-[var(--color-text-primary)] mb-[16px]">
                                         {post.title}
-                                    </h4>
+                                    </h3>
 
                                     <p className="body-base text-[var(--color-text-secondary)] mb-[24px] flex-grow">
                                         {getExcerpt(post)}

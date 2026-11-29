@@ -13,7 +13,7 @@
   
 	--color-text-primary: #1e293b; /* Slate 800 */
 	--color-text-secondary: #475569; /* Slate 600 */
-	--color-text-muted: #94a3b8; /* Slate 400 */
+	--color-text-muted: #64748b; /* Slate 500: 4.7:1 on white (Slate 400 failed contrast) */
 	--color-text-inverse: #ffffff;
 
 	--color-bg-white: #ffffff;
@@ -165,9 +165,11 @@
 	}
 
 	/* Structural/Accessibility Focus Rings */
+	/* Blue ring + white halo stays visible on both light and dark sections */
 	*:focus-visible {
-		outline: 3px solid var(--color-primary);
-		outline-offset: 3px;
+		outline: 3px solid var(--color-primary-vibrant);
+		outline-offset: 2px;
+		box-shadow: 0 0 0 2px #fff;
 	}
 }
 
@@ -183,4 +185,13 @@
 @keyframes ken-burns {
 	0% { transform: scale(1); }
 	100% { transform: scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
 }

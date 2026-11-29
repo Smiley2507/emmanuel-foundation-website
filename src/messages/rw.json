@@ -283,7 +283,10 @@
         "form_subject_opt5": "Ibindi",
         "form_message": "Ubutumwa bwawe",
         "form_message_ph": "Twagufasha iki?",
-        "form_btn": "Ohereza Ubutumwa"
+        "form_btn": "Ohereza Ubutumwa",
+        "form_sending": "Birimo koherezwa…",
+        "form_sent": "Murakoze! Ubutumwa bwanyu bwoherejwe. Turabasubiza vuba.",
+        "form_error": "Twihanganire, ubutumwa bwanyu ntibwoherejwe. Ongera ugerageze cyangwa utwandikire kuri info@jef-foundation.org."
     },
     "Donate": {
         "header_title": "Tanga Inkunga",
@@ -362,6 +365,9 @@
         "projects_alt_program": "Abakozi ba JEF hamwe n'ikipe y'urubyiruko mu gikorwa cy'abaturage",
         "mission_alt_collage": "Amafoto agaragaza ibikorwa: abana basoma, koperative y'abagore n'igiti gitewe",
         "mission_alt_team": "Umukozi wa JEF asobanura inshingano z'umuryango ku baturage",
-        "donate_alt": "Abana mu muryango"
+        "skip_to_content": "Jya ku bikubiyemo by'ingenzi",
+        "menu": "Menu",
+        "pause_slideshow": "Hagarika amafoto",
+        "play_slideshow": "Komeza amafoto"
     }
 }

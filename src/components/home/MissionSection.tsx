@@ -38,10 +38,8 @@ export function MissionSection() {
                             <p className="body-large text-[var(--color-text-secondary)] mb-[40px]">
                                 {t('desc_mission')}
                             </p>
-                            <Link href="/about">
-                                <button className="btn-primary">
-                                    {t('btn_story')}
-                                </button>
+                            <Link href="/about" className="btn-primary">
+                                {t('btn_story')}
                             </Link>
                         </div>
                     </AnimateOnScroll>
@@ -62,10 +60,8 @@ export function MissionSection() {
                             <p className="body-large text-[var(--color-text-secondary)] mb-[40px]">
                                 {t('desc_who')}
                             </p>
-                            <Link href="/about">
-                                <button className="btn-ghost">
-                                    {t('btn_about')}
-                                </button>
+                            <Link href="/about" className="btn-ghost">
+                                {t('btn_about')}
                             </Link>
                         </div>
                     </AnimateOnScroll>

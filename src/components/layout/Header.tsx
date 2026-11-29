@@ -2,11 +2,13 @@
 
 import { useTranslations, useLocale } from 'next-intl';
 import { Link, usePathname, useRouter } from '@/lib/navigation';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Menu, X } from 'lucide-react';
 import { routing } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-motion';
+
+const LANGUAGE_NAMES: Record<string, string> = { en: 'English', fr: 'Français', rw: 'Ikinyarwanda' };
 
 export default function Header() {
     const t = useTranslations('Navigation');
@@ -14,6 +16,10 @@ export default function Header() {
     const pathname = usePathname();
     const currentLocale = useLocale();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const menuButtonRef = useRef<HTMLButtonElement>(null);
+    const drawerRef = useRef<HTMLDivElement>(null);
+    const wasMenuOpen = useRef(false);
+    const isActiveHref = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
 
     const navItems = [
         { name: t('home'), href: '/' },
@@ -44,6 +50,22 @@ export default function Header() {
         };
     }, [isMenuOpen]);
 
+    // Return focus to the menu button when the drawer closes
+    useEffect(() => {
+        if (wasMenuOpen.current && !isMenuOpen) menuButtonRef.current?.focus();
+        wasMenuOpen.current = isMenuOpen;
+    }, [isMenuOpen]);
+
+    // Escape closes the drawer; Tab stays inside it while open
+    const handleDrawerKeyDown = (e: React.KeyboardEvent) => {
+        if (e.key === 'Escape') return setIsMenuOpen(false);
+        if (e.key !== 'Tab' || !drawerRef.current) return;
+        const focusable = drawerRef.current.querySelectorAll<HTMLElement>('a[href], button');
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+
     return (
         <>
             <header
@@ -72,11 +94,12 @@ export default function Header() {
                         <div className="hidden md:flex items-center">
                             <nav className="flex items-center space-x-[32px]">
                                 {navItems.map((item) => {
-                                    const isActive = pathname === item.href;
+                                    const isActive = isActiveHref(item.href);
                                     return (
                                         <Link
                                             key={item.href}
                                             href={item.href}
+                                            aria-current={isActive ? 'page' : undefined}
                                             className={cn(
                                                 "font-sans text-[15px] font-medium transition-colors h-[72px] flex items-center border-b-2",
                                                 isActive
@@ -97,6 +120,10 @@ export default function Header() {
                                         <Link
                                             href={pathname}
                                             locale={l}
+                                            hrefLang={l}
+                                            lang={l}
+                                            aria-label={LANGUAGE_NAMES[l]}
+                                            aria-current={currentLocale === l ? 'true' : undefined}
                                             className={cn(
                                                 "text-[13px] transition-colors",
                                                 currentLocale === l
@@ -114,18 +141,20 @@ export default function Header() {
                             </div>
 
                             {/* Donate Button */}
-                            <Link href="/donate" className="ml-6">
-                                <button className={cn("flex items-center justify-center !py-[10px] !px-[22px]", isTransparent ? "btn-inverse" : "btn-primary")}>
-                                    {t('donate')}
-                                </button>
+                            <Link href="/donate" className={cn("ml-6 !py-[10px] !px-[22px]", isTransparent ? "btn-inverse" : "btn-primary")}>
+                                {t('donate')}
                             </Link>
                         </div>
 
                         {/* Mobile Menu Button */}
                         <button
-                            className={cn("md:hidden p-2 -mr-2 sm:mr-0 focus-visible:outline-none transition-colors", isTransparent ? "text-white" : "text-[var(--color-text-primary)]")}
+                            ref={menuButtonRef}
+                            type="button"
+                            className={cn("md:hidden p-2 -mr-2 sm:mr-0 transition-colors", isTransparent ? "text-white" : "text-[var(--color-text-primary)]")}
                             onClick={() => setIsMenuOpen(true)}
                             aria-label={a('open_menu')}
+                            aria-expanded={isMenuOpen}
+                            aria-controls="mobile-menu"
                         >
                             <Menu size={24} />
                         </button>
@@ -152,10 +181,18 @@ export default function Header() {
                             animate={{ x: 0 }}
                             exit={{ x: '100%' }}
                             transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                            ref={drawerRef}
+                            id="mobile-menu"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-label={a('menu')}
+                            onKeyDown={handleDrawerKeyDown}
                             className="fixed inset-y-0 right-0 w-full max-w-sm bg-[var(--color-bg-white)] z-[70] shadow-2xl flex flex-col overflow-y-auto"
                         >
                             <div className="flex justify-end p-4 border-b border-[var(--color-border)] h-[64px] items-center">
                                 <button
+                                    type="button"
+                                    autoFocus
                                     onClick={() => setIsMenuOpen(false)}
                                     className="p-2 text-[var(--color-text-primary)]"
                                     aria-label={a('close_menu')}
@@ -166,11 +203,12 @@ export default function Header() {
 
                             <nav className="flex flex-col px-6 py-4">
                                 {navItems.map((item) => {
-                                    const isActive = pathname === item.href;
+                                    const isActive = isActiveHref(item.href);
                                     return (
                                         <Link
                                             key={item.href}
                                             href={item.href}
+                                            aria-current={isActive ? 'page' : undefined}
                                             className={cn(
                                                 "flex items-center h-12 text-[16px] font-medium transition-colors border-b border-[var(--color-border)]",
                                                 isActive ? "text-[var(--color-primary)] font-semibold" : "text-[var(--color-text-secondary)]"
@@ -190,6 +228,10 @@ export default function Header() {
                                             <Link
                                                 href={pathname}
                                                 locale={l}
+                                                hrefLang={l}
+                                                lang={l}
+                                                aria-label={LANGUAGE_NAMES[l]}
+                                                aria-current={currentLocale === l ? 'true' : undefined}
                                                 className={cn(
                                                     "text-[14px] transition-colors",
                                                     currentLocale === l
@@ -206,10 +248,8 @@ export default function Header() {
                                         </div>
                                     ))}
                                 </div>
-                                <Link href="/donate" className="w-full block" onClick={() => setIsMenuOpen(false)}>
-                                    <button className="btn-primary w-full shadow-md">
-                                        {t('donate')}
-                                    </button>
+                                <Link href="/donate" className="btn-primary w-full shadow-md" onClick={() => setIsMenuOpen(false)}>
+                                    {t('donate')}
                                 </Link>
                             </div>
                         </motion.div>

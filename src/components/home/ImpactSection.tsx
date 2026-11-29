@@ -31,15 +31,11 @@ export function ImpactSection() {
                         </motion.p>
                         
                         <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-[16px]">
-                            <Link href="/donate">
-                                <button className="btn-primary">
-                                    {t('btn_support')}
-                                </button>
+                            <Link href="/donate" className="btn-primary">
+                                {t('btn_support')}
                             </Link>
-                            <Link href="/contact">
-                                <button className="btn-inverse !bg-transparent !border-white !text-white hover:!bg-white/10">
-                                    {t('btn_partner')}
-                                </button>
+                            <Link href="/contact" className="btn-inverse !bg-transparent !border-white !text-white hover:!bg-white/10">
+                                {t('btn_partner')}
                             </Link>
                         </motion.div>
                     </motion.div>
