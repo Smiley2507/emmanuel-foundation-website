@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
 import { Link } from '@/lib/navigation';
@@ -9,46 +10,47 @@ import { useTranslations } from 'next-intl';
 
 export default function ProjectsPage() {
     const t = useTranslations('Projects');
+    const a = useTranslations('A11y');
     
     const programmes = [
         {
             key: 'p1',
             activityCount: 4,
-            image: '/images/project-community.jpg',
+            image: '/images/programs/community-support.jpg',
         },
         {
             key: 'p2',
             activityCount: 6,
-            image: '/images/project-environment.jpg',
+            image: '/images/programs/environment.jpg',
         },
         {
             key: 'p3',
             activityCount: 5,
-            image: '/images/project-education.jpg',
+            image: '/images/programs/education.jpg',
         },
         {
             key: 'p4',
             activityCount: 4,
-            image: '/images/project-resilience.jpg',
+            image: '/images/programs/water.jpg',
         },
         {
             key: 'p5',
             activityCount: 4,
-            image: '/images/project-social.jpg',
+            image: '/images/programs/health.jpg',
         },
         {
             key: 'p6',
             activityCount: 4,
-            image: '/images/project-youth.jpg',
+            image: '/images/programs/youth.jpg',
         },
         {
             key: 'p7',
             activityCount: 4,
-            image: '/images/project-sport.jpg',
+            image: '/images/programs/sports.jpg',
         },
     ];
 
-    const getProgramData = (p: any) => ({
+    const getProgramData = (p: { key: string; activityCount: number; image: string }) => ({
         title: t(`${p.key}_title`),
         description: t(`${p.key}_desc`),
         activities: Array.from({ length: p.activityCount }, (_, i) => t(`${p.key}_act${i + 1}`)),
@@ -62,10 +64,12 @@ export default function ProjectsPage() {
             <section className="bg-[var(--color-primary)] relative overflow-hidden">
                 <div className="absolute rounded-full blur-[140px] opacity-40 mix-blend-screen pointer-events-none z-0 bg-[var(--color-primary-light)] top-[-20%] left-[10%] w-[600px] h-[600px]" />
                 <div className="flex flex-col lg:flex-row-reverse relative z-10">
-                    <div className="w-full lg:w-1/2 min-h-[480px]">
-                        <img
+                    <div className="relative w-full lg:w-1/2 min-h-[480px]">
+                        <Image
+                            fill
+                            sizes="(min-width: 1024px) 50vw, 150vw"
                             src="/images/projects-intro.jpg"
-                            alt="JEF youth football programme with staff and community members"
+                            alt={a('projects_alt_intro')}
                             className="w-full h-full object-cover"
                         />
                     </div>
@@ -89,10 +93,12 @@ export default function ProjectsPage() {
                     const isEven = index % 2 === 0;
                     const programmeData = getProgramData(programme);
                     return (
-                        <section key={programmeData.title} className="bg-[var(--color-bg-white)] border-b border-gray-200">
+                        <section key={programmeData.title} id={programme.key} className="bg-[var(--color-bg-white)] border-b border-gray-200 scroll-mt-[72px]">
                             <div className={`flex flex-col lg:flex-row ${isEven ? '' : 'lg:flex-row-reverse'}`}>
-                                <div className="w-full lg:w-1/2 min-h-[480px] lg:border-x border-gray-100 overflow-hidden relative group">
-                                    <img
+                                <div className="w-full lg:w-1/2 h-[260px] sm:h-[340px] lg:h-auto lg:min-h-[420px] lg:border-x border-gray-100 overflow-hidden relative group">
+                                    <Image
+                                        fill
+                                        sizes="(min-width: 1024px) 50vw, 100vw"
                                         src={programmeData.image}
                                         alt={programmeData.title}
                                         className="w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
@@ -100,13 +106,13 @@ export default function ProjectsPage() {
                                     <div className="absolute inset-0 bg-[var(--color-primary-dark)]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-[800ms] pointer-events-none" />
                                 </div>
                                 <div className="w-full lg:w-1/2 flex items-center">
-                                    <div className="py-[40px] px-[24px] lg:py-[80px] lg:px-[64px] max-w-[720px] mx-auto">
+                                    <div className="py-[32px] px-[24px] lg:py-[56px] lg:px-[56px] max-w-[720px] mx-auto">
                                         <AnimateOnScroll variants={isEven ? slideInRight : slideInLeft}>
                                             <span className="text-[20px] font-sans font-bold text-[var(--color-primary-vibrant)] mb-[16px] block tracking-wider drop-shadow-sm">0{index + 1}</span>
-                                            <h2 className="h2 mb-[24px] text-[var(--color-text-primary)]">
+                                            <h2 className="h2 mb-[16px] text-[var(--color-text-primary)]">
                                                 {programmeData.title}
                                             </h2>
-                                            <p className="body-large text-[var(--color-text-secondary)] mb-[32px]">
+                                            <p className="body-large text-[var(--color-text-secondary)] mb-[24px]">
                                                 {programmeData.description}
                                             </p>
                                             
@@ -114,10 +120,10 @@ export default function ProjectsPage() {
                                                 whileInView={{ y: 0, opacity: 1 }}
                                                 initial={{ y: 20, opacity: 0 }}
                                                 viewport={{ once: true }}
-                                                className="bg-[var(--color-bg-light)] p-[32px] rounded-[var(--radius-ui)] border border-[var(--color-border)]"
+                                                className="bg-[var(--color-bg-light)] p-[24px] rounded-[var(--radius-ui)] border border-[var(--color-border)]"
                                             >
-                                                <h4 className="overline-label mb-[16px]">{t('activities_label')}</h4>
-                                                <ul className="space-y-[16px]">
+                                                <h3 className="overline-label mb-[12px]">{t('activities_label')}</h3>
+                                                <ul className="space-y-[10px]">
                                                     {programmeData.activities.map((activity) => (
                                                         <li key={activity} className="flex items-start text-[16px] text-[var(--color-text-secondary)] font-medium">
                                                             <div className="w-[8px] h-[8px] mt-[8px] rounded-full bg-[var(--color-primary-vibrant)] shrink-0 mr-[16px]" />
@@ -181,16 +187,18 @@ export default function ProjectsPage() {
                                     </p>
                                 </div>
                                 <div className="relative aspect-[4/5] lg:aspect-auto lg:h-[600px] rounded-[24px] overflow-hidden group shadow-2xl">
-                                    <img
+                                    <Image
+                                        fill
+                                        sizes="(min-width: 1024px) 900px, 190vw"
                                         src="/images/project-impact-bw.jpg"
-                                        alt="Community gathering at a JEF sports tournament in Rwanda"
+                                        alt={a('projects_alt_impact')}
                                         className="w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-110"
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg-dark)]/60 via-transparent to-transparent" />
                                     <div className="absolute bottom-8 left-8">
                                         <div className="bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/10 max-w-[280px]">
-                                            <span className="overline-label text-white/60 block mb-2">Location</span>
-                                            <span className="text-xl font-bold text-white">Rusizi District, Rwanda</span>
+                                            <span className="overline-label text-white/60 block mb-2">{t('rusizi_location_label')}</span>
+                                            <span className="text-xl font-bold text-white">{t('rusizi_location')}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -201,9 +209,11 @@ export default function ProjectsPage() {
                         <AnimateOnScroll variants={fadeUp}>
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-[64px] items-center">
                                 <div className="relative aspect-[4/5] lg:aspect-auto lg:h-[600px] rounded-[24px] overflow-hidden group shadow-2xl order-2 lg:order-1">
-                                    <img
+                                    <Image
+                                        fill
+                                        sizes="(min-width: 1024px) 900px, 190vw"
                                         src="/images/project-community-program.jpg"
-                                        alt="JEF staff with youth football team at a community programme"
+                                        alt={a('projects_alt_program')}
                                         className="w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-110"
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg-dark)]/60 via-transparent to-transparent" />
@@ -219,38 +229,10 @@ export default function ProjectsPage() {
                                             ))}
                                         </div>
                                     </div>
-
-                                    <div className="bg-white/5 p-[32px] rounded-[24px] border border-white/10 backdrop-blur-sm">
-                                        <p className="text-white/60 text-[16px] italic leading-relaxed">
-                                            The project addresses interconnected challenges of youth unemployment, social exclusion, poor waste management, and environmental degradation.
-                                        </p>
-                                    </div>
                                 </div>
                             </div>
                         </AnimateOnScroll>
                     </div>
-
-                    {/* Final Action Buttons at the Bottom */}
-                    <AnimateOnScroll variants={fadeUp}>
-                        <div className="mt-[100px] pt-[80px] border-t border-white/10 flex flex-col items-center space-y-[32px]">
-                            <div className="text-center space-y-4">
-                                <h3 className="h3 text-white">Ready to make a difference?</h3>
-                                <p className="body-large text-white/60 max-w-[600px]">Join us in Rusizi District to turn waste into wealth and create lasting impact for the community.</p>
-                            </div>
-                            <div className="flex flex-col sm:flex-row gap-[24px]">
-                                <Link href="/donate">
-                                    <button className="btn-primary px-[48px] py-[20px] text-[18px] w-full sm:w-auto">
-                                        {t('btn_support')}
-                                    </button>
-                                </Link>
-                                <Link href="/contact">
-                                    <button className="btn-ghost text-white border-white/30 hover:bg-white/10 px-[48px] py-[20px] text-[18px] w-full sm:w-auto">
-                                        {t('btn_partner')}
-                                    </button>
-                                </Link>
-                            </div>
-                        </div>
-                    </AnimateOnScroll>
                 </div>
             </section>
 
@@ -262,11 +244,12 @@ export default function ProjectsPage() {
                     <p className="body-large text-white/85">
                         {t('cta_desc')}
                     </p>
-                    <div>
-                        <Link href="/donate">
-                            <button className="btn-inverse">
-                                {t('cta_btn')}
-                            </button>
+                    <div className="flex flex-col sm:flex-row justify-center gap-[16px]">
+                        <Link href="/donate" className="btn-inverse">
+                            {t('cta_btn')}
+                        </Link>
+                        <Link href="/contact?subject=partnership" className="btn-ghost !text-white !border-white/60 hover:!bg-white/10">
+                            {t('btn_partner')}
                         </Link>
                     </div>
                 </div>

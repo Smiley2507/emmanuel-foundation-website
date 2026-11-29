@@ -4,9 +4,43 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
 import { Heart, Handshake, Users, Mail, Phone, MapPin } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useEffect, useRef, useState } from 'react';
+
+const FORM_ENDPOINT = 'https://formsubmit.co/info@jef-foundation.org';
+const SUBJECTS = ['donation', 'partnership', 'volunteering', 'media', 'general'];
 
 export default function ContactPage() {
     const t = useTranslations('Contact');
+    const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+    const subjectRef = useRef<HTMLSelectElement>(null);
+
+    // Preselect the subject from links like /contact?subject=volunteering (read here, not via
+    // useSearchParams, so the page stays statically rendered)
+    useEffect(() => {
+        const requested = new URLSearchParams(window.location.search).get('subject');
+        if (requested && SUBJECTS.includes(requested) && subjectRef.current) subjectRef.current.value = requested;
+    }, []);
+
+    // Submits in the background so visitors stay on the site; the form action remains the no-JS fallback.
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const form = e.currentTarget;
+        setStatus('sending');
+        try {
+            const res = await fetch(FORM_ENDPOINT.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify(Object.fromEntries(new FormData(form))),
+            });
+            const data = await res.json();
+            if (!res.ok || String(data.success) !== 'true') throw new Error(data.message);
+            form.reset();
+            setStatus('sent');
+        } catch (error) {
+            console.error('Contact form error:', error);
+            setStatus('error');
+        }
+    };
     
     const intentOptions = [
         {
@@ -43,7 +77,7 @@ export default function ContactPage() {
                                 whileInView={{ y: 0, opacity: 1 }}
                                 transition={{ duration: 0.6, delay: index * 0.1 }}
                                 viewport={{ once: true }}
-                                className="ui-card p-[32px] text-center flex flex-col items-center hover:border-[var(--color-primary-vibrant)] transition-colors cursor-pointer group"
+                                className="ui-card p-[32px] text-center flex flex-col items-center hover:border-[var(--color-primary-vibrant)] transition-colors group"
                             >
                                 <div className="w-[64px] h-[64px] rounded-[var(--radius-ui)] bg-[var(--color-primary-light)] flex items-center justify-center text-[var(--color-primary-vibrant)] mb-[24px] group-hover:bg-[var(--color-primary-vibrant)] group-hover:text-white transition-colors duration-300">
                                     <option.icon size={28} />
@@ -129,7 +163,7 @@ export default function ContactPage() {
                             viewport={{ once: true }}
                             className="w-full max-w-[500px]"
                         >
-                            <form action="https://formsubmit.co/info@jef-foundation.org" method="POST" className="space-y-[32px]">
+                            <form action={FORM_ENDPOINT} method="POST" onSubmit={handleSubmit} className="space-y-[32px]">
                                 {/* FormSubmit Configuration */}
                                 <input type="hidden" name="_subject" value="New Contact Form Submission - JEF Rwanda" />
                                 <input type="hidden" name="_template" value="table" />
@@ -164,6 +198,7 @@ export default function ContactPage() {
                                     <select
                                         id="subject"
                                         name="subject"
+                                        ref={subjectRef}
                                         className="input-field appearance-none cursor-pointer"
                                         required
                                     >
@@ -190,10 +225,15 @@ export default function ContactPage() {
 
                                 <button
                                     type="submit"
-                                    className="btn-primary w-full"
+                                    disabled={status === 'sending'}
+                                    className="btn-primary w-full disabled:opacity-60 disabled:cursor-wait"
                                 >
-                                    {t('form_btn')}
+                                    {status === 'sending' ? t('form_sending') : t('form_btn')}
                                 </button>
+                                <p role="status" aria-live="polite" className={status === 'error' ? 'text-red-700 font-medium' : 'text-green-700 font-medium'}>
+                                    {status === 'sent' && t('form_sent')}
+                                    {status === 'error' && t('form_error')}
+                                </p>
                             </form>
                         </motion.div>
                     </div>

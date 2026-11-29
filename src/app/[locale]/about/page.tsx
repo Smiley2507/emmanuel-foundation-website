@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
 import { Target, Eye, Heart, Shield, Leaf, Users } from 'lucide-react';
@@ -10,6 +11,7 @@ import { VideoFeature } from '@/components/VideoFeature';
 
 export default function AboutPage() {
     const t = useTranslations('About');
+    const a = useTranslations('A11y');
     const videoT = useTranslations('AboutVideo');
     
     const values = [
@@ -47,10 +49,12 @@ export default function AboutPage() {
             {/* Who We Are - Split Layout */}
             <section className="bg-[var(--color-bg-white)]">
                 <div className="flex flex-col lg:flex-row">
-                    <div className="w-full lg:w-1/2 min-h-[600px]">
-                        <img
+                    <div className="relative w-full lg:w-1/2 min-h-[600px]">
+                        <Image
+                            fill
+                            sizes="(min-width: 1024px) 50vw, 150vw"
                             src="/images/about-staff-lineup.jpg"
-                            alt="JEF staff team at a community event in Rwanda"
+                            alt={a('about_alt_1')}
                             className="w-full h-full object-cover"
                         />
                     </div>
@@ -166,10 +170,12 @@ export default function AboutPage() {
             {/* Why We Exist - Split Layout */}
             <section className="bg-[var(--color-bg-white)]">
                 <div className="flex flex-col lg:flex-row">
-                    <div className="w-full lg:w-1/2 min-h-[480px]">
-                        <img
+                    <div className="relative w-full lg:w-1/2 min-h-[480px]">
+                        <Image
+                            fill
+                            sizes="(min-width: 1024px) 50vw, 150vw"
                             src="/images/about-celebration.jpg"
-                            alt="JEF presenting a trophy at a community celebration"
+                            alt={a('about_alt_2')}
                             className="w-full h-full object-cover"
                         />
                     </div>
@@ -226,10 +232,12 @@ export default function AboutPage() {
                             </motion.div>
                         </div>
                     </div>
-                    <div className="w-full lg:w-1/2 min-h-[480px] order-1 lg:order-2">
-                        <img
+                    <div className="relative w-full lg:w-1/2 min-h-[480px] order-1 lg:order-2">
+                        <Image
+                            fill
+                            sizes="(min-width: 1024px) 50vw, 150vw"
                             src="/images/about-community-event.jpg"
-                            alt="Large community gathering at a JEF sports tournament"
+                            alt={a('about_alt_3')}
                             className="w-full h-full object-cover"
                         />
                     </div>
@@ -245,10 +253,8 @@ export default function AboutPage() {
                         {t('cta_desc')}
                     </p>
                     <div>
-                        <Link href="/donate">
-                            <button className="btn-inverse">
-                                {t('cta_btn')}
-                            </button>
+                        <Link href="/donate" className="btn-inverse">
+                            {t('cta_btn')}
                         </Link>
                     </div>
                 </div>

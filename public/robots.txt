@@ -4,9 +4,8 @@
 User-agent: *
 Allow: /
 
-# Block Next.js internals and API routes from indexing
+# /_next/ stays crawlable: Google needs the JS/CSS to render pages
 Disallow: /api/
-Disallow: /_next/
 Disallow: /studio/
 
 Sitemap: https://www.jef-foundation.org/sitemap.xml

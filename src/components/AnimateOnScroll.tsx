@@ -1,12 +1,12 @@
 'use client'
 
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotion, type TargetAndTransition, type Variants } from 'framer-motion'
 import { ReactNode } from 'react'
 import { fadeUp } from '@/lib/animations'
 
 interface Props {
   children: ReactNode
-  variants?: any
+  variants?: Variants
   className?: string
   delay?: number
 }
@@ -16,6 +16,9 @@ export function AnimateOnScroll({ children, variants = fadeUp, className = '', d
 
   if (shouldReduce) return <div className={className}>{children}</div>
 
+  // Variants from src/lib/animations.ts are plain objects, never resolver functions
+  const visible = variants.visible as TargetAndTransition
+
   return (
     <motion.div
       initial="hidden"
@@ -24,9 +27,9 @@ export function AnimateOnScroll({ children, variants = fadeUp, className = '', d
       variants={{
         ...variants,
         visible: {
-          ...variants.visible,
+          ...visible,
           transition: {
-            ...variants.visible.transition,
+            ...visible.transition,
             delay
           }
         }

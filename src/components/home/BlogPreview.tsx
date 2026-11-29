@@ -2,40 +2,16 @@
 
 import { motion } from 'framer-motion';
 import { Link } from '@/lib/navigation';
-import { urlFor } from '@/sanity/lib/image';
 import { staggerContainer, fadeUp } from '@/lib/animations';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { PostCard } from '@/components/blog/PostCard';
+import type { PostSummary } from '@/lib/sanity/types';
 
-interface Post {
-    title: string;
-    slug: { current: string };
-    mainImage: any;
-    publishedAt: string;
-    excerpt?: string;
-    body?: any[];
-    authorName?: string;
-    categories?: string[];
-}
-
-interface BlogPreviewProps {
-    posts: Post[];
-}
-
-export function BlogPreview({ posts }: BlogPreviewProps) {
+export function BlogPreview({ posts }: { posts: PostSummary[] }) {
     const t = useTranslations('BlogPreview');
-    const realPosts = posts.filter(
-        (post) => !post.title.toLowerCase().includes('test') && !post.title.toLowerCase().includes('lorem')
-    ).slice(0, 3);
+    const locale = useLocale();
 
-    const getExcerpt = (post: Post) => {
-        if (post.excerpt) return post.excerpt;
-        if (post.body && post.body[0] && post.body[0].children && post.body[0].children[0]) {
-            return post.body[0].children[0].text.substring(0, 150) + '...';
-        }
-        return t('default_excerpt');
-    };
-
-    if (realPosts.length === 0) return null;
+    if (posts.length === 0) return null;
 
     return (
         <section className="py-[96px] bg-[var(--color-bg-white)]">
@@ -60,10 +36,8 @@ export function BlogPreview({ posts }: BlogPreviewProps) {
                         transition={{ duration: 0.8 }}
                         viewport={{ once: true }}
                     >
-                        <Link href="/blog">
-                            <button className="btn-ghost">
-                                {t('btn_view')}
-                            </button>
+                        <Link href="/blog" className="btn-ghost">
+                            {t('btn_view')}
                         </Link>
                     </motion.div>
                 </div>
@@ -76,47 +50,10 @@ export function BlogPreview({ posts }: BlogPreviewProps) {
                     variants={staggerContainer}
                     className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[32px]"
                 >
-                    {realPosts.map((post, index) => (
-                        <motion.article
-                            key={post.slug.current}
-                            variants={fadeUp}
-                            className="ui-card h-full"
-                        >
-                            <Link href={`/blog/${post.slug.current}`} className="flex flex-col h-full">
-                                <div className="aspect-[16/9] overflow-hidden">
-                                    {post.mainImage ? (
-                                        <img
-                                            src={urlFor(post.mainImage).url()}
-                                            alt={post.title}
-                                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                                        />
-                                    ) : (
-                                        <div className="w-full h-full bg-[var(--color-primary-light)]" />
-                                    )}
-                                </div>
-
-                                <div className="p-[24px] flex flex-col flex-grow">
-                                    {post.categories && post.categories.length > 0 && (
-                                        <div className="mb-[12px]">
-                                            <span className="overline-label !mb-0 !text-[11px] !text-[var(--color-primary-vibrant)]">
-                                                {post.categories[0]}
-                                            </span>
-                                        </div>
-                                    )}
-                                    <h4 className="h4 text-[var(--color-text-primary)] mb-[16px]">
-                                        {post.title}
-                                    </h4>
-
-                                    <p className="body-base text-[var(--color-text-secondary)] mb-[24px] flex-grow">
-                                        {getExcerpt(post)}
-                                    </p>
-
-                                    <div className="flex items-center text-[13px] font-medium text-[var(--color-text-secondary)] mt-auto pt-[16px] border-t border-gray-100">
-                                        <span>{new Date(post.publishedAt).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
-                                    </div>
-                                </div>
-                            </Link>
-                        </motion.article>
+                    {posts.map((post) => (
+                        <motion.div key={post._id} variants={fadeUp} className="h-full">
+                            <PostCard post={post} locale={locale} fallbackExcerpt={t('default_excerpt')} />
+                        </motion.div>
                     ))}
                 </motion.div>
             </div>

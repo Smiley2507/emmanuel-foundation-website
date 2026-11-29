@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
@@ -12,6 +13,7 @@ type PaymentMethod = 'card' | 'momo';
 
 export default function DonatePage() {
     const t = useTranslations('Donate');
+    const a = useTranslations('A11y');
     const locale = useLocale();
     const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('card');
     const [selectedAmount, setSelectedAmount] = useState<number | null>(10000);
@@ -39,9 +41,11 @@ export default function DonatePage() {
                     {/* Left Column: Impact Message & Image Background */}
                     <div className="w-full xl:w-1/2 relative flex items-center justify-center p-[24px] lg:p-[64px]">
                         <div className="absolute inset-0 z-0">
-                            <img
-                                src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2000&auto=format&fit=crop"
-                                alt="Children in community"
+                            <Image
+                                fill
+                                sizes="(min-width: 1280px) 50vw, 100vw"
+                                src="/images/stack-youth-team.jpg"
+                                alt={a('hero_alt_2')}
                                 className="w-full h-full object-cover"
                             />
                             <div className="absolute inset-0 bg-[var(--color-primary)] opacity-95 mix-blend-multiply" />
@@ -73,7 +77,7 @@ export default function DonatePage() {
                                             <item.icon size={24} />
                                         </div>
                                         <div>
-                                            <h4 className="font-bold text-white mb-[4px]">{item.title}</h4>
+                                            <h3 className="h4 font-bold text-white mb-[4px]">{item.title}</h3>
                                             <p className="body-small text-white/80">{item.text}</p>
                                         </div>
                                     </div>

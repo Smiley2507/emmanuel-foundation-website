@@ -1,6 +1,7 @@
 'use client';
 
 import { useTranslations, useLocale } from 'next-intl';
+import Image from 'next/image';
 import { Link, usePathname } from '@/lib/navigation';
 import { routing } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
@@ -19,7 +20,9 @@ export default function Footer() {
                     {/* Brand Section */}
                     <div className="space-y-6 lg:pr-8">
                         <Link href="/" className="inline-block">
-                            <img
+                            <Image
+                                width={1415}
+                                height={306}
                                 src="/logov3.png"
                                 alt="Jeannine and Emmanuel Foundation"
                                 className="h-12 w-auto"
@@ -28,16 +31,14 @@ export default function Footer() {
                         <p className="text-[15px] text-[#a1a1a1] leading-relaxed">
                             {t('about_desc')}
                         </p>
-                        <Link href="/donate" className="inline-block pt-2">
-                            <button className="btn-inverse text-sm !px-6 !py-3">
-                                {t('btn_donate')}
-                            </button>
+                        <Link href="/donate" className="mt-2 btn-inverse text-sm !px-6 !py-3">
+                            {t('btn_donate')}
                         </Link>
                     </div>
 
                     {/* Quick Links */}
                     <div>
-                        <h4 className="h4 !text-[14px] uppercase tracking-widest mb-6 opacity-90">{t('quick_links')}</h4>
+                        <h2 className="h4 !text-[14px] uppercase tracking-widest mb-6 opacity-90">{t('quick_links')}</h2>
                         <ul className="space-y-3">
                             {[
                                 { name: t('link_home'), href: '/' },
@@ -60,13 +61,13 @@ export default function Footer() {
 
                     {/* Support Us */}
                     <div>
-                        <h4 className="text-[14px] font-bold uppercase tracking-widest mb-6 opacity-90">{t('support_us')}</h4>
+                        <h2 className="h4 !text-[14px] font-bold uppercase tracking-widest mb-6 opacity-90">{t('support_us')}</h2>
                         <ul className="space-y-3">
                             {[
                                 { name: t('link_support_donate'), href: '/donate' },
-                                { name: t('link_volunteer'), href: '/contact' },
-                                { name: t('link_partnerships'), href: '/contact' },
-                                { name: t('link_work'), href: '/contact' }
+                                { name: t('link_volunteer'), href: '/contact?subject=volunteering' },
+                                { name: t('link_partnerships'), href: '/contact?subject=partnership' },
+                                { name: t('link_work'), href: '/contact?subject=general' }
                             ].map((item) => (
                                 <li key={item.name}>
                                     <Link
@@ -82,7 +83,7 @@ export default function Footer() {
 
                     {/* Connect Info */}
                     <div>
-                        <h4 className="text-[14px] font-bold uppercase tracking-widest mb-6 opacity-90">{t('connect')}</h4>
+                        <h2 className="h4 !text-[14px] font-bold uppercase tracking-widest mb-6 opacity-90">{t('connect')}</h2>
                         <p className="text-[#a1a1a1] text-[15px] mb-4">
                             {t('connect_location')}<br />
                             <a href="mailto:info@jef-foundation.org" className="hover:text-white transition-colors mt-2 inline-block">
@@ -162,14 +163,16 @@ export default function Footer() {
                         {t('rights', { year: new Date().getFullYear() })}
                     </p>
                     <div className="flex items-center space-x-6 text-[13px] text-white/50">
-                        <Link href="#" className="hover:text-white transition-colors">{t('policy')}</Link>
-                        <Link href="#" className="hover:text-white transition-colors">{t('terms')}</Link>
-                        <div className="flex items-center space-x-2 border-l border-[rgba(255,255,255,0.2)] pl-6 ml-2">
+                        {/* Privacy/Terms links hidden until the policy pages exist (keys: Footer.policy / Footer.terms) */}
+                        <div className="flex items-center space-x-2">
                             {routing.locales.map((l, idx) => (
                                 <div key={l} className="flex items-center">
                                     <Link
                                         href={pathname}
                                         locale={l}
+                                        hrefLang={l}
+                                        lang={l}
+                                        aria-current={currentLocale === l ? 'true' : undefined}
                                         className={cn(
                                             "uppercase transition-colors",
                                             currentLocale === l ? "text-white font-bold" : "hover:text-white"

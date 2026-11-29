@@ -4,24 +4,19 @@ import { FocusAreas } from '@/components/home/FocusAreas';
 import StatsSection from '@/components/home/StatsSection';
 import { ImpactSection } from '@/components/home/ImpactSection';
 import { BlogPreview } from '@/components/home/BlogPreview';
-import { client } from '@/sanity/lib/client';
+import { client } from '@/lib/sanity/client';
+import { featuredPostsQuery } from '@/lib/sanity/queries';
+import type { PostSummary } from '@/lib/sanity/types';
 import { VideoFeature } from '@/components/VideoFeature';
-import { getTranslations } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 
-export default async function Home() {
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  setRequestLocale((await params).locale);
   const t = await getTranslations('HomeVideo');
-  const query = `*[_type == "blogPost"] | order(publishedAt desc)[0...3] {
-    title,
-    slug,
-    mainImage,
-    publishedAt,
-    excerpt,
-    body,
-    "authorName": author->name,
-    "categories": categories[]->title
-  }`;
-
-  const posts = await client.fetch(query, {}, { next: { revalidate: 60 } });
+  const posts = await client.fetch<PostSummary[]>(featuredPostsQuery, {}, { next: { revalidate: 60 } }).catch((error) => {
+    console.error('Error fetching home posts:', error);
+    return [];
+  });
 
   return (
     <div className="flex flex-col min-h-screen">

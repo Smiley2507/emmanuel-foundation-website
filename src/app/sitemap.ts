@@ -1,7 +1,9 @@
 import { MetadataRoute } from 'next';
+import { routing } from '@/i18n/routing';
+import { client } from '@/lib/sanity/client';
+import { groq } from 'next-sanity';
 
 const BASE_URL = 'https://www.jef-foundation.org';
-const LOCALES = ['en', 'fr', 'rw'];
 
 const routes = [
     { path: '', priority: 1.0, changeFrequency: 'weekly' as const },
@@ -12,19 +14,27 @@ const routes = [
     { path: '/blog', priority: 0.7, changeFrequency: 'weekly' as const },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-    const entries: MetadataRoute.Sitemap = [];
+export const revalidate = 3600;
 
-    for (const route of routes) {
-        for (const locale of LOCALES) {
-            entries.push({
-                url: `${BASE_URL}/${locale}${route.path}`,
-                lastModified: new Date(),
-                changeFrequency: route.changeFrequency,
-                priority: route.priority,
-            });
-        }
-    }
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+    const posts: { slug: string; updatedAt: string }[] = await client
+        .fetch(groq`*[_type == "blogPost" && defined(slug.current)]{ "slug": slug.current, "updatedAt": _updatedAt }`)
+        .catch(() => []);
 
-    return entries;
+    const all = [
+        ...routes.map((r) => ({ ...r, lastModified: undefined as string | undefined })),
+        ...posts.map((p) => ({ path: `/blog/${p.slug}`, priority: 0.6, changeFrequency: 'monthly' as const, lastModified: p.updatedAt })),
+    ];
+
+    return all.flatMap((r) =>
+        routing.locales.map((locale) => ({
+            url: `${BASE_URL}/${locale}${r.path}`,
+            lastModified: r.lastModified,
+            changeFrequency: r.changeFrequency,
+            priority: r.priority,
+            alternates: {
+                languages: Object.fromEntries(routing.locales.map((l) => [l, `${BASE_URL}/${l}${r.path}`])),
+            },
+        }))
+    );
 }

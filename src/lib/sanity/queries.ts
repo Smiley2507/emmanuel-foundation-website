@@ -7,6 +7,7 @@ export const postsQuery = groq`*[_type == "blogPost"] | order(publishedAt desc) 
   slug,
   publishedAt,
   excerpt,
+  "bodyText": pt::text(body),
   mainImage {
     asset->{
       _id,
@@ -66,16 +67,17 @@ export const postQuery = groq`*[_type == "blogPost" && slug.current == $slug][0]
 
 // Get all post slugs for static generation
 export const postPathsQuery = groq`*[_type == "blogPost" && defined(slug.current)][]{
-  "params": { "slug": slug.current }
+  "slug": slug.current
 }`
 
-// Get featured posts (latest 3)
-export const featuredPostsQuery = groq`*[_type == "blogPost"] | order(publishedAt desc) [0...3] {
+// Get featured posts (latest 3), skipping placeholder "test"/"lorem" posts
+export const featuredPostsQuery = groq`*[_type == "blogPost" && !(title match "test") && !(title match "lorem")] | order(publishedAt desc) [0...3] {
   _id,
   title,
   slug,
   publishedAt,
   excerpt,
+  "bodyText": pt::text(body),
   mainImage {
     asset->{
       _id,

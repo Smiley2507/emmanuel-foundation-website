@@ -1,6 +1,5 @@
-import { PortableText as PortableTextComponent, PortableTextComponents } from '@portabletext/react'
+import { PortableText as PortableTextComponent, PortableTextComponents, type PortableTextBlock } from '@portabletext/react'
 import { getImageUrl } from '@/lib/sanity/image'
-import Image from 'next/image'
 
 const components: PortableTextComponents = {
     block: {
@@ -91,9 +90,11 @@ const components: PortableTextComponents = {
 
             return (
                 <div className="my-12 rounded-[var(--radius-ui)] overflow-hidden shadow-lg border border-gray-100">
+                    {/* Plain <img>: CMS image dimensions are unknown, and getImageUrl already resizes to 1200px */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                         src={getImageUrl(value, 1200)}
-                        alt={value.alt || 'Blog post image'}
+                        alt={value.alt || ''}
                         className="w-full h-auto"
                     />
                     {value.alt && (
@@ -107,6 +108,6 @@ const components: PortableTextComponents = {
     },
 }
 
-export function PortableText({ value }: { value: any }) {
+export function PortableText({ value }: { value: PortableTextBlock[] }) {
     return <PortableTextComponent value={value} components={components} />
 }

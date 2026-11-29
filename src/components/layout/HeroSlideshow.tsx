@@ -1,7 +1,8 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import Image from 'next/image';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { ArrowDown, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { Link } from '@/lib/navigation';
 import { staggerContainer, fadeUp } from '@/lib/animations';
 import { useTranslations } from 'next-intl';
@@ -10,23 +11,18 @@ import { useState, useEffect, useCallback } from 'react';
 const SLIDES = [
     {
         src: '/images/hero-staff-team.jpg',
-        alt: 'JEF staff team at a community field event in Rwanda',
     },
     {
         src: '/images/hero-youth-football.jpg',
-        alt: 'Youth football team supported by JEF programmes in Rwanda',
     },
     {
         src: '/images/hero-tournament.jpg',
-        alt: 'Community sports tournament bringing together youth across Rwanda',
     },
     {
         src: '/images/hero-award-ceremony.jpg',
-        alt: 'JEF presenting a trophy at a community awards ceremony',
     },
     {
         src: '/images/hero-youth-goal.jpg',
-        alt: 'Youth football team posing at the goalpost during a JEF sports programme',
     },
 ];
 
@@ -34,34 +30,24 @@ const SLIDE_DURATION = 6000; // ms per slide
 
 export default function HeroSlideshow() {
     const t = useTranslations('Hero');
+    const a = useTranslations('A11y');
     const [current, setCurrent] = useState(0);
-    const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+    const [paused, setPaused] = useState(false);
+    const reduceMotion = useReducedMotion();
+    const isAutoPlaying = !paused && !reduceMotion;
 
     const next = useCallback(() => {
         setCurrent((prev) => (prev + 1) % SLIDES.length);
     }, []);
 
-    const prev = useCallback(() => {
-        setCurrent((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
-    }, []);
+    const prev = () => setCurrent((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
 
-    const goTo = useCallback((index: number) => {
-        setCurrent(index);
-        setIsAutoPlaying(false);
-        setTimeout(() => setIsAutoPlaying(true), SLIDE_DURATION * 2);
-    }, []);
-
+    // Restarts on every slide change, so manual navigation gets a full slide duration
     useEffect(() => {
         if (!isAutoPlaying) return;
-        const timer = setInterval(next, SLIDE_DURATION);
-        return () => clearInterval(timer);
-    }, [isAutoPlaying, next]);
-
-    const handleManualNav = (fn: () => void) => {
-        fn();
-        setIsAutoPlaying(false);
-        setTimeout(() => setIsAutoPlaying(true), SLIDE_DURATION * 2);
-    };
+        const timer = setTimeout(next, SLIDE_DURATION);
+        return () => clearTimeout(timer);
+    }, [current, isAutoPlaying, next]);
 
     return (
         <section className="relative min-h-[100dvh] md:min-h-[90vh] w-full overflow-hidden flex items-center pt-28 pb-20">
@@ -76,11 +62,13 @@ export default function HeroSlideshow() {
                     transition={{ duration: 1.4, ease: 'easeOut' }}
                     className="absolute inset-0"
                 >
-                    <img
+                    <Image
+                        fill
+                        sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
+                        preload
                         src={SLIDES[current].src}
-                        alt={SLIDES[current].alt}
+                        alt={a(`hero_alt_${current + 1}`)}
                         className="h-full w-full object-cover"
-                        loading="eager"
                     />
                     <div
                         className="absolute inset-0 pointer-events-none"
@@ -113,15 +101,11 @@ export default function HeroSlideshow() {
                     </motion.p>
 
                     <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
-                        <Link href="/donate" className="w-full sm:w-auto">
-                            <button className="btn-inverse w-full flex justify-center !text-[15px]">
-                                {t('btn_donate')}
-                            </button>
+                        <Link href="/donate" className="btn-inverse w-full sm:w-auto !text-[15px]">
+                            {t('btn_donate')}
                         </Link>
-                        <Link href="/projects" className="w-full sm:w-auto">
-                            <button className="btn-ghost !border-white !text-white hover:!bg-white hover:!text-[var(--color-primary)] w-full flex justify-center !text-[15px]">
-                                {t('btn_work')}
-                            </button>
+                        <Link href="/projects" className="btn-ghost !border-white !text-white hover:!bg-white hover:!text-[var(--color-primary)] w-full sm:w-auto !text-[15px]">
+                            {t('btn_work')}
                         </Link>
                     </motion.div>
                 </motion.div>
@@ -129,34 +113,52 @@ export default function HeroSlideshow() {
 
             {/* Prev / Next arrows */}
             <button
-                aria-label="Previous slide"
-                onClick={() => handleManualNav(prev)}
-                className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white transition-all duration-200"
+                type="button"
+                aria-label={a('prev_slide')}
+                onClick={prev}
+                className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-sm border border-white/20 hidden sm:flex items-center justify-center text-white transition-all duration-200"
             >
                 <ChevronLeft size={20} />
             </button>
             <button
-                aria-label="Next slide"
-                onClick={() => handleManualNav(next)}
-                className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white transition-all duration-200"
+                type="button"
+                aria-label={a('next_slide')}
+                onClick={next}
+                className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-sm border border-white/20 hidden sm:flex items-center justify-center text-white transition-all duration-200"
             >
                 <ChevronRight size={20} />
             </button>
 
             {/* Dot indicators */}
-            <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+            <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-20 flex items-center gap-0">
                 {SLIDES.map((_, i) => (
                     <button
                         key={i}
-                        aria-label={`Go to slide ${i + 1}`}
-                        onClick={() => goTo(i)}
-                        className={`transition-all duration-300 rounded-full ${
-                            i === current
-                                ? 'w-6 h-2 bg-white'
-                                : 'w-2 h-2 bg-white/40 hover:bg-white/70'
-                        }`}
-                    />
+                        type="button"
+                        aria-label={a('go_to_slide', { n: i + 1 })}
+                        aria-current={i === current ? 'true' : undefined}
+                        onClick={() => setCurrent(i)}
+                        className="group p-2"
+                    >
+                        <span
+                            className={`block transition-all duration-300 rounded-full ${
+                                i === current
+                                    ? 'w-6 h-2 bg-white'
+                                    : 'w-2 h-2 bg-white/40 group-hover:bg-white/70'
+                            }`}
+                        />
+                    </button>
                 ))}
+                {!reduceMotion && (
+                    <button
+                        type="button"
+                        aria-label={a(paused ? 'play_slideshow' : 'pause_slideshow')}
+                        onClick={() => setPaused((p) => !p)}
+                        className="ml-1 w-8 h-8 rounded-full border border-white/30 text-white flex items-center justify-center hover:bg-white/15 transition-colors"
+                    >
+                        {paused ? <Play size={14} /> : <Pause size={14} />}
+                    </button>
+                )}
             </div>
 
             {/* Progress bar */}

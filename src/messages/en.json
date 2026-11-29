@@ -43,15 +43,20 @@
         "area3_title": "Education & Vocational Training",
         "area3_desc": "Expanding access to education and practical skills for youth and disadvantaged groups through scholarships, mentorship, and partnerships with training institutions.",
         "area4_title": "Water & Community Resilience",
-        "area4_desc": "Protecting and sustainably managing water resources through community water projects, conservation training, and safe water access support."
+        "area4_desc": "Protecting and sustainably managing water resources through community water projects, conservation training, and safe water access support.",
+        "area5_title": "Health, Nutrition & Hygiene",
+        "area5_desc": "Improving community health through hygiene and sanitation campaigns, nutrition education, and outreach in the communities that need it most.",
+        "area6_title": "Youth Empowerment & Leadership",
+        "area6_desc": "Investing in young people's leadership, entrepreneurship, and civic engagement so they can lead their communities forward.",
+        "area7_title": "Sports & Social Well-Being",
+        "area7_desc": "Bringing communities together through inclusive sport, youth tournaments, and campaigns that pair play with health and social messages."
     },
     "Stats": {
-        "stat1_label": "Active Programmes",
-        "stat2_label": "Targeted beneficiaries",
-        "stat3_label": "Duration of first project",
-        "stat3_prefix": "",
-        "stat3_suffix": " months",
-        "stat4_label": "Founded in Rwanda",
+        "stat1_label": "Programs across health, environment, education & more",
+        "stat2_value": "Rusizi",
+        "stat2_label": "District — our first operational focus area",
+        "stat3_label": "Targeted direct beneficiaries in our first project",
+        "stat4_label": "A young foundation with a long-term vision",
         "stat4_prefix": "Est. "
     },
     "Impact": {
@@ -65,6 +70,14 @@
         "title": "News & Stories",
         "btn_view": "View News",
         "default_excerpt": "Read the full story to learn more about our latest updates."
+    },
+    "Blog": {
+        "header_title": "Blog",
+        "header_subtitle": "Stories, insights, and updates from the field.",
+        "empty_title": "No blog posts yet",
+        "empty_desc": "Check back soon for inspiring stories from the field!",
+        "back": "Back to Blog",
+        "related": "Related Stories"
     },
     "HomeVideo": {
         "eyebrow": "Foundation Interview",
@@ -234,11 +247,12 @@
         "rusizi_formal_desc1": "Jeannine & Emmanuel Foundation (JEF), in partnership with Mashyuza Parish, Rusizi District, and Muganza Sector, proposes a Community-based Solid Waste Management for Livelihoods Improvement Project, designed as a pilot initiative to test, learn, and scale a sustainable waste to wealth model in rural Rwanda.",
         "rusizi_formal_desc2": "The project addresses interconnected challenges of youth unemployment, social exclusion, poor waste management, environmental degradation, and limited access to basic services. It targets out-of-school youth, teen mothers, and persons with hearing and speech disabilities, while actively engaging households and school children as agents of long term behavioral change.",
         "rusizi_formal_desc3": "Through waste collection, segregation, compost production, recycling partnerships, and school-based environmental education, the project will create green jobs, improve public health, strengthen local livelihoods, and promote a culture of environmental responsibility from households to schools.",
-        "btn_support": "Support This Project",
         "btn_partner": "Partner With Us",
         "cta_title": "Help Launch Our First Programs",
         "cta_desc": "As a new foundation with ambitious goals, we need partners, donors, and volunteers who believe in community-driven change. Your support — at any level — helps turn these programmes from plans into impact.",
-        "cta_btn": "Donate to Support Our Work"
+        "cta_btn": "Donate to Support Our Work",
+        "rusizi_location_label": "Location",
+        "rusizi_location": "Rusizi District, Rwanda"
     },
     "Contact": {
         "header_title": "Contact Us",
@@ -270,7 +284,10 @@
         "form_subject_opt5": "General",
         "form_message": "Your Message",
         "form_message_ph": "How can we help you?",
-        "form_btn": "Send Message"
+        "form_btn": "Send Message",
+        "form_sending": "Sending…",
+        "form_sent": "Thank you! Your message has been sent. We'll get back to you soon.",
+        "form_error": "Sorry, your message could not be sent. Please try again or email us at info@jef-foundation.org."
     },
     "Donate": {
         "header_title": "Donate",
@@ -278,10 +295,6 @@
         "impact_label": "Make an Impact Today",
         "impact_title": "Every Contribution Builds Something Real",
         "impact_desc": "Jeannine and Emmanuel Foundation is at the start of its journey. Your donation directly funds our first integrated programme in Rusizi District — reaching over 12,000 people through environmental conservation, community health, education, and water resilience initiatives. Early supporters like you are the reason this work begins.",
-        "equiv1_val": "Supports a family's hygiene kit for one month",
-        "equiv2_val": "Plants 50 trees in Rusizi District",
-        "equiv3_val": "Sponsors one youth vocational training session",
-        "equiv4_val": "Funds one community health outreach day",
         "feat1_title": "Secure & Private",
         "feat1_desc": "All transactions are encrypted and processed by Flutterwave.",
         "feat2_title": "Direct Impact",
@@ -313,6 +326,8 @@
         "success_desc": "Your donation has been received and will directly support our programmes in Rusizi District.",
         "success_btn_home": "Return to Home",
         "success_btn_another": "Make Another Donation",
+        "unverified_title": "We're Confirming Your Donation",
+        "unverified_desc": "We could not confirm your payment yet. If you were charged, it will be confirmed shortly. Please contact us if you have any questions.",
         "cancel_title": "Payment Cancelled",
         "cancel_desc": "Your payment was not completed. No charges were made. You can try again anytime.",
         "cancel_btn_retry": "Try Again",
@@ -321,5 +336,39 @@
         "where_title": "Where Your Support Goes",
         "where_desc": "We are finalising our programme budget for Rusizi District. As soon as it is confirmed, we will publish a complete, transparent breakdown of how donations are allocated. In the meantime, all funds received are held in trust for programme activities.",
         "where_contact": "Have questions? Contact us at info@jef-foundation.org"
+    },
+    "NotFound": {
+        "title": "Page Not Found",
+        "desc": "The page you are looking for doesn't exist or has been moved.",
+        "back": "Return to Home"
+    },
+    "Error": {
+        "title": "Something Went Wrong",
+        "desc": "An unexpected error occurred. Please try again.",
+        "retry": "Try Again"
+    },
+    "A11y": {
+        "open_menu": "Open menu",
+        "close_menu": "Close menu",
+        "prev_slide": "Previous slide",
+        "next_slide": "Next slide",
+        "go_to_slide": "Go to slide {n}",
+        "hero_alt_1": "JEF staff team at a community field event in Rwanda",
+        "hero_alt_2": "Youth football team supported by JEF programmes in Rwanda",
+        "hero_alt_3": "Community sports tournament bringing together youth across Rwanda",
+        "hero_alt_4": "JEF presenting a trophy at a community awards ceremony",
+        "hero_alt_5": "Youth football team posing at the goalpost during a JEF sports programme",
+        "about_alt_1": "JEF staff team at a community event in Rwanda",
+        "about_alt_2": "JEF presenting a trophy at a community celebration",
+        "about_alt_3": "Large community gathering at a JEF sports tournament",
+        "projects_alt_intro": "JEF youth football programme with staff and community members",
+        "projects_alt_impact": "Community gathering at a JEF sports tournament in Rwanda",
+        "projects_alt_program": "JEF staff with youth football team at a community programme",
+        "mission_alt_collage": "Community impact collage: children reading, a women's cooperative and a seedling being planted",
+        "mission_alt_team": "JEF team member presenting the foundation's community mission",
+        "skip_to_content": "Skip to main content",
+        "menu": "Menu",
+        "pause_slideshow": "Pause slideshow",
+        "play_slideshow": "Play slideshow"
     }
 }

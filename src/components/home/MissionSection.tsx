@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { Link } from '@/lib/navigation';
 import { AnimateOnScroll } from '@/components/AnimateOnScroll';
 import { slideInLeft, slideInRight } from '@/lib/animations';
@@ -8,6 +9,7 @@ import { useTranslations } from 'next-intl';
 
 export function MissionSection() {
     const t = useTranslations('Mission');
+    const a = useTranslations('A11y');
     return (
         <>
             {/* Mission Section — comes first */}
@@ -18,11 +20,12 @@ export function MissionSection() {
                     {/* Collage Image Left */}
                     <AnimateOnScroll variants={slideInLeft}>
                         <div className="relative w-full h-[340px] sm:h-[420px] lg:h-[520px] rounded-[var(--radius-ui)] overflow-hidden">
-                            <img
-                                src="/jef-collage.png"
-                                alt="Jeannine and Emmanuel Foundation — community impact collage"
+                            <Image
+                                fill
+                                sizes="(min-width: 1024px) 50vw, 100vw"
+                                src="/jef-collage.webp"
+                                alt={a('mission_alt_collage')}
                                 className="w-full h-full object-cover"
-                                loading="eager"
                             />
                         </div>
                     </AnimateOnScroll>
@@ -35,10 +38,8 @@ export function MissionSection() {
                             <p className="body-large text-[var(--color-text-secondary)] mb-[40px]">
                                 {t('desc_mission')}
                             </p>
-                            <Link href="/about">
-                                <button className="btn-primary">
-                                    {t('btn_story')}
-                                </button>
+                            <Link href="/about" className="btn-primary">
+                                {t('btn_story')}
                             </Link>
                         </div>
                     </AnimateOnScroll>
@@ -59,10 +60,8 @@ export function MissionSection() {
                             <p className="body-large text-[var(--color-text-secondary)] mb-[40px]">
                                 {t('desc_who')}
                             </p>
-                            <Link href="/about">
-                                <button className="btn-ghost">
-                                    {t('btn_about')}
-                                </button>
+                            <Link href="/about" className="btn-ghost">
+                                {t('btn_about')}
                             </Link>
                         </div>
                     </AnimateOnScroll>
@@ -70,9 +69,11 @@ export function MissionSection() {
                     {/* Image Right */}
                     <AnimateOnScroll variants={slideInRight}>
                         <div className="relative h-[280px] lg:h-[480px] rounded-[var(--radius-ui)] overflow-hidden w-full order-1 lg:order-2">
-                            <img
+                            <Image
+                                fill
+                                sizes="(min-width: 1024px) 50vw, 100vw"
                                 src="/images/mission-community.jpg"
-                                alt="JEF team member presenting the foundation's community mission"
+                                alt={a('mission_alt_team')}
                                 className="w-full h-full object-cover"
                             />
                         </div>
