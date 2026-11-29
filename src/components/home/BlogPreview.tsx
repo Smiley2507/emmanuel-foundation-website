@@ -5,7 +5,8 @@ import { motion } from 'framer-motion';
 import { Link } from '@/lib/navigation';
 import { getImageUrl } from '@/lib/sanity/image';
 import { staggerContainer, fadeUp } from '@/lib/animations';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { formatDate } from '@/lib/utils';
 
 interface Post {
     title: string;
@@ -24,6 +25,7 @@ interface BlogPreviewProps {
 
 export function BlogPreview({ posts }: BlogPreviewProps) {
     const t = useTranslations('BlogPreview');
+    const locale = useLocale();
     const realPosts = posts.filter(
         (post) => !post.title.toLowerCase().includes('test') && !post.title.toLowerCase().includes('lorem')
     ).slice(0, 3);
@@ -115,7 +117,7 @@ export function BlogPreview({ posts }: BlogPreviewProps) {
                                     </p>
 
                                     <div className="flex items-center text-[13px] font-medium text-[var(--color-text-secondary)] mt-auto pt-[16px] border-t border-gray-100">
-                                        <span>{new Date(post.publishedAt).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                                        <span>{formatDate(post.publishedAt, locale)}</span>
                                     </div>
                                 </div>
                             </Link>

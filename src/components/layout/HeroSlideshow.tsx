@@ -11,23 +11,18 @@ import { useState, useEffect, useCallback } from 'react';
 const SLIDES = [
     {
         src: '/images/hero-staff-team.jpg',
-        alt: 'JEF staff team at a community field event in Rwanda',
     },
     {
         src: '/images/hero-youth-football.jpg',
-        alt: 'Youth football team supported by JEF programmes in Rwanda',
     },
     {
         src: '/images/hero-tournament.jpg',
-        alt: 'Community sports tournament bringing together youth across Rwanda',
     },
     {
         src: '/images/hero-award-ceremony.jpg',
-        alt: 'JEF presenting a trophy at a community awards ceremony',
     },
     {
         src: '/images/hero-youth-goal.jpg',
-        alt: 'Youth football team posing at the goalpost during a JEF sports programme',
     },
 ];
 
@@ -35,6 +30,7 @@ const SLIDE_DURATION = 6000; // ms per slide
 
 export default function HeroSlideshow() {
     const t = useTranslations('Hero');
+    const a = useTranslations('A11y');
     const [current, setCurrent] = useState(0);
     const [isAutoPlaying, setIsAutoPlaying] = useState(true);
 
@@ -82,7 +78,7 @@ export default function HeroSlideshow() {
                         sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
                         preload
                         src={SLIDES[current].src}
-                        alt={SLIDES[current].alt}
+                        alt={a(`hero_alt_${current + 1}`)}
                         className="h-full w-full object-cover"
                     />
                     <div
@@ -132,14 +128,14 @@ export default function HeroSlideshow() {
 
             {/* Prev / Next arrows */}
             <button
-                aria-label="Previous slide"
+                aria-label={a('prev_slide')}
                 onClick={() => handleManualNav(prev)}
                 className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white transition-all duration-200"
             >
                 <ChevronLeft size={20} />
             </button>
             <button
-                aria-label="Next slide"
+                aria-label={a('next_slide')}
                 onClick={() => handleManualNav(next)}
                 className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/25 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white transition-all duration-200"
             >
@@ -151,7 +147,7 @@ export default function HeroSlideshow() {
                 {SLIDES.map((_, i) => (
                     <button
                         key={i}
-                        aria-label={`Go to slide ${i + 1}`}
+                        aria-label={a('go_to_slide', { n: i + 1 })}
                         onClick={() => goTo(i)}
                         className={`transition-all duration-300 rounded-full ${
                             i === current

@@ -66,6 +66,14 @@
         "btn_view": "Soma Amakuru",
         "default_excerpt": "Soma inkuru yose ngo umenye byinshi ku makuru yacu aheruka."
     },
+    "Blog": {
+        "header_title": "Amakuru",
+        "header_subtitle": "Inkuru, ibitekerezo n'amakuru avuye mu bikorwa byacu.",
+        "empty_title": "Nta nkuru zirashyirwaho",
+        "empty_desc": "Garuka vuba urebe inkuru zitera imbaraga ziva mu bikorwa byacu!",
+        "back": "Subira ku makuru",
+        "related": "Inkuru zifitanye isano"
+    },
     "HomeVideo": {
         "eyebrow": "Ikiganiro cy'Umuryango",
         "title": "Menya inkuru iri inyuma y'ibikorwa byacu",
@@ -238,7 +246,12 @@
         "btn_partner": "Ba Umufatanyabikorwa",
         "cta_title": "Dufashe Gutangira iyi Mishinga",
         "cta_desc": "Nk'umuryango mushya, dusoje inyigo y'imishinga kandi dushaka abafatanyabikorwa n'abaterankunga bemera impinduka. Inkunga yawe ni yo ituma iyi mishinga iva mu mpapuro igashyirwa mu bikorwa.",
-        "cta_btn": "Tanga Inkunga yo Gushyigikira uyu Mushinga"
+        "cta_btn": "Tanga Inkunga yo Gushyigikira uyu Mushinga",
+        "rusizi_location_label": "Aho biherereye",
+        "rusizi_location": "Akarere ka Rusizi, Rwanda",
+        "rusizi_challenges": "Uyu mushinga ukemura ibibazo bifitanye isano by'ubushomeri mu rubyiruko, guhezwa mu muryango, imicungire mibi y'imyanda no kwangirika kw'ibidukikije.",
+        "rusizi_cta_title": "Witeguye kugira icyo uhindura?",
+        "rusizi_cta_desc": "Ifatanye natwe mu Karere ka Rusizi duhindure imyanda ubukungu kandi tugire uruhare rurambye ku baturage."
     },
     "Contact": {
         "header_title": "Kutwandikira",
@@ -278,10 +291,7 @@
         "impact_label": "Gira Amahinduka Uyu Munsi",
         "impact_title": "Buri Nkunga Yose Yubaka Ikintu Gifatika",
         "impact_desc": "Umuryango Jeannine na Emmanuel uracyari mu ntangiriro. Inkunga yawe igenda toka mu mushinga wacu wa mbere muri Rusizi — ugera ku bantu barenga 12,000 binyuze mu kurengera ibidukikije, ubuzima, uburezi, n'amazi meza. Abaterankunga ba mbere nkawe ni bo batuma uyu murimo utangira.",
-        "equiv1_val": "Isaho y'isuku ku muryango mu gihe cy'ukwezi",
-        "equiv2_val": "Gutera ibiti 50 mu Karere ka Rusizi",
-        "equiv3_val": "Kwishurira umuryango umwe amahugurwa y'imyuga",
-        "equiv4_val": "Gushyigikira umunsi umwe w'ubuvuzi rusange",
+        "feat1_title": "Umutekano n'Ibanga",
         "feat1_desc": "Ibiranga ibikorwa byose birinzwe kandi bikoresha ikoranabuhanga rya Flutterwave.",
         "feat2_title": "Inkunga Igera ku Bagenerwabikorwa",
         "feat2_desc": "100% by'inkunga yawe bijya mu mishinga yacu ifasha abaturage.",
@@ -322,5 +332,36 @@
         "where_title": "Aho Inkunga Yawe Ijya",
         "where_desc": "Turacyanonosora ingengo y'imari y'umushinga wa Rusizi. Nibimara kwemezwa, tuzatangaza uko inkunga zikoreshwa mu mucyo. Kugeza ubu, inkunga zose zakirwa zibikirwa ibikorwa by'uyu mushinga.",
         "where_contact": "Ufite ikibazo? Twandikire kuri info@jef-foundation.org"
+    },
+    "NotFound": {
+        "title": "Iyi paji ntibonetse",
+        "desc": "Paji urimo gushaka ntibaho cyangwa yimuriwe ahandi.",
+        "back": "Subira ahabanza"
+    },
+    "Error": {
+        "title": "Habaye ikibazo",
+        "desc": "Habaye ikibazo kitunguranye. Ongera ugerageze.",
+        "retry": "Ongera ugerageze"
+    },
+    "A11y": {
+        "open_menu": "Fungura menu",
+        "close_menu": "Funga menu",
+        "prev_slide": "Ifoto ibanza",
+        "next_slide": "Ifoto ikurikira",
+        "go_to_slide": "Jya ku ifoto ya {n}",
+        "hero_alt_1": "Abakozi ba JEF mu gikorwa cy'abaturage mu Rwanda",
+        "hero_alt_2": "Ikipe y'umupira w'amaguru y'urubyiruko ishyigikiwe na porogaramu za JEF mu Rwanda",
+        "hero_alt_3": "Irushanwa rya siporo rihuza urubyiruko rwo hirya no hino mu Rwanda",
+        "hero_alt_4": "JEF itanga igikombe mu muhango wo guhemba abaturage",
+        "hero_alt_5": "Ikipe y'umupira w'amaguru y'urubyiruko yifotoreza ku izamu muri porogaramu ya siporo ya JEF",
+        "about_alt_1": "Abakozi ba JEF mu gikorwa cy'abaturage mu Rwanda",
+        "about_alt_2": "JEF itanga igikombe mu birori by'abaturage",
+        "about_alt_3": "Abaturage benshi bateraniye mu irushanwa rya siporo rya JEF",
+        "projects_alt_intro": "Porogaramu y'umupira w'amaguru y'urubyiruko ya JEF hamwe n'abakozi n'abaturage",
+        "projects_alt_impact": "Abaturage bateraniye mu irushanwa rya siporo rya JEF mu Rwanda",
+        "projects_alt_program": "Abakozi ba JEF hamwe n'ikipe y'urubyiruko mu gikorwa cy'abaturage",
+        "mission_alt_collage": "Amafoto agaragaza ibikorwa: abana basoma, koperative y'abagore n'igiti gitewe",
+        "mission_alt_team": "Umukozi wa JEF asobanura inshingano z'umuryango ku baturage",
+        "donate_alt": "Abana mu muryango"
     }
 }

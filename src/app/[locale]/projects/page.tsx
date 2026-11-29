@@ -10,6 +10,7 @@ import { useTranslations } from 'next-intl';
 
 export default function ProjectsPage() {
     const t = useTranslations('Projects');
+    const a = useTranslations('A11y');
     
     const programmes = [
         {
@@ -68,7 +69,7 @@ export default function ProjectsPage() {
                             fill
                             sizes="(min-width: 1024px) 50vw, 150vw"
                             src="/images/projects-intro.jpg"
-                            alt="JEF youth football programme with staff and community members"
+                            alt={a('projects_alt_intro')}
                             className="w-full h-full object-cover"
                         />
                     </div>
@@ -190,14 +191,14 @@ export default function ProjectsPage() {
                                         fill
                                         sizes="(min-width: 1024px) 900px, 190vw"
                                         src="/images/project-impact-bw.jpg"
-                                        alt="Community gathering at a JEF sports tournament in Rwanda"
+                                        alt={a('projects_alt_impact')}
                                         className="w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-110"
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg-dark)]/60 via-transparent to-transparent" />
                                     <div className="absolute bottom-8 left-8">
                                         <div className="bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/10 max-w-[280px]">
-                                            <span className="overline-label text-white/60 block mb-2">Location</span>
-                                            <span className="text-xl font-bold text-white">Rusizi District, Rwanda</span>
+                                            <span className="overline-label text-white/60 block mb-2">{t('rusizi_location_label')}</span>
+                                            <span className="text-xl font-bold text-white">{t('rusizi_location')}</span>
                                         </div>
                                     </div>
                                 </div>
@@ -212,7 +213,7 @@ export default function ProjectsPage() {
                                         fill
                                         sizes="(min-width: 1024px) 900px, 190vw"
                                         src="/images/project-community-program.jpg"
-                                        alt="JEF staff with youth football team at a community programme"
+                                        alt={a('projects_alt_program')}
                                         className="w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-110"
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg-dark)]/60 via-transparent to-transparent" />
@@ -231,7 +232,7 @@ export default function ProjectsPage() {
 
                                     <div className="bg-white/5 p-[32px] rounded-[24px] border border-white/10 backdrop-blur-sm">
                                         <p className="text-white/60 text-[16px] italic leading-relaxed">
-                                            The project addresses interconnected challenges of youth unemployment, social exclusion, poor waste management, and environmental degradation.
+                                            {t('rusizi_challenges')}
                                         </p>
                                     </div>
                                 </div>
@@ -243,8 +244,8 @@ export default function ProjectsPage() {
                     <AnimateOnScroll variants={fadeUp}>
                         <div className="mt-[100px] pt-[80px] border-t border-white/10 flex flex-col items-center space-y-[32px]">
                             <div className="text-center space-y-4">
-                                <h3 className="h3 text-white">Ready to make a difference?</h3>
-                                <p className="body-large text-white/60 max-w-[600px]">Join us in Rusizi District to turn waste into wealth and create lasting impact for the community.</p>
+                                <h3 className="h3 text-white">{t('rusizi_cta_title')}</h3>
+                                <p className="body-large text-white/60 max-w-[600px]">{t('rusizi_cta_desc')}</p>
                             </div>
                             <div className="flex flex-col sm:flex-row gap-[24px]">
                                 <Link href="/donate">

@@ -9,6 +9,7 @@ import { useTranslations } from 'next-intl';
 
 export function MissionSection() {
     const t = useTranslations('Mission');
+    const a = useTranslations('A11y');
     return (
         <>
             {/* Mission Section — comes first */}
@@ -23,7 +24,7 @@ export function MissionSection() {
                                 fill
                                 sizes="(min-width: 1024px) 50vw, 100vw"
                                 src="/jef-collage.webp"
-                                alt="Jeannine and Emmanuel Foundation — community impact collage"
+                                alt={a('mission_alt_collage')}
                                 className="w-full h-full object-cover"
                             />
                         </div>
@@ -76,7 +77,7 @@ export function MissionSection() {
                                 fill
                                 sizes="(min-width: 1024px) 50vw, 100vw"
                                 src="/images/mission-community.jpg"
-                                alt="JEF team member presenting the foundation's community mission"
+                                alt={a('mission_alt_team')}
                                 className="w-full h-full object-cover"
                             />
                         </div>

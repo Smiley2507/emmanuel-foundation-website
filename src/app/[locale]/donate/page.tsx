@@ -12,6 +12,7 @@ type PaymentMethod = 'card' | 'momo';
 
 export default function DonatePage() {
     const t = useTranslations('Donate');
+    const a = useTranslations('A11y');
     const locale = useLocale();
     const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('card');
     const [selectedAmount, setSelectedAmount] = useState<number | null>(10000);
@@ -41,7 +42,7 @@ export default function DonatePage() {
                         <div className="absolute inset-0 z-0">
                             <img
                                 src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2000&auto=format&fit=crop"
-                                alt="Children in community"
+                                alt={a('donate_alt')}
                                 className="w-full h-full object-cover"
                             />
                             <div className="absolute inset-0 bg-[var(--color-primary)] opacity-95 mix-blend-multiply" />

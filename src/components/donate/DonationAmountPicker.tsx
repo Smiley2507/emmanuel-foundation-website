@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 interface DonationAmountPickerProps {
   selectedAmount: number | null;
@@ -18,11 +18,12 @@ export default function DonationAmountPicker({
   currency = 'RWF',
 }: DonationAmountPickerProps) {
   const t = useTranslations('Donate');
+  const locale = useLocale();
 
   const presetAmounts = [5000, 10000, 25000, 50000, 100000];
 
   const formatAmount = (amount: number) => {
-    return new Intl.NumberFormat('en-RW').format(amount);
+    return new Intl.NumberFormat(locale).format(amount);
   };
 
   return (

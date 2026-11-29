@@ -8,7 +8,10 @@ import { getImageUrl } from '@/lib/sanity/image';
 import { PortableText } from '@/components/blog/PortableText';
 import { ReadingProgress } from '@/components/blog/ReadingProgress';
 import { notFound } from 'next/navigation';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { formatDate } from '@/lib/utils';
+import { pageMetadata } from '@/lib/metadata';
+import type { Metadata } from 'next';
 
 export const revalidate = 60;
 
@@ -30,15 +33,11 @@ async function getRelatedPosts(postId: string, categories: string[]) {
     return posts || [];
 }
 
-function formatDate(dateString: string) {
-    if (!dateString) return '';
-    const date = new Date(dateString);
-    if (isNaN(date.getTime())) return '';
-    return date.toLocaleDateString('en-US', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-    });
+
+export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
+    const { locale, slug } = await params;
+    const post = await getPost(slug).catch(() => null);
+    return post ? pageMetadata(locale, `/blog/${slug}`, post.title, post.excerpt || '') : {};
 }
 
 export async function generateStaticParams() {
@@ -53,6 +52,7 @@ export async function generateStaticParams() {
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
     const { locale, slug } = await params;
     setRequestLocale(locale);
+    const t = await getTranslations('Blog');
     let post;
     try {
         post = await getPost(slug);
@@ -86,7 +86,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                 <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                     <Link href="/blog" className="inline-flex items-center space-x-2 text-primary hover:text-secondary transition-colors font-bold">
                         <ArrowLeft size={20} />
-                        <span>Back to Blog</span>
+                        <span>{t('back')}</span>
                     </Link>
                 </div>
             </section>
@@ -111,7 +111,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                         <div className="flex items-center space-x-6 text-foreground/60 font-medium">
                             <div className="flex items-center space-x-2">
                                 <Calendar size={18} />
-                                <span>{formatDate(post.publishedAt)}</span>
+                                <span>{formatDate(post.publishedAt, locale)}</span>
                             </div>
                             {post.author && (
                                 <div className="flex items-center space-x-2">
@@ -140,16 +140,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     <div className="prose prose-lg max-w-none">
                         {post.body && <PortableText value={post.body} />}
                     </div>
-
-                    {/* Share Section */}
-                    <div className="mt-24 pt-12 border-t border-gray-200">
-                        <div className="flex items-center justify-between">
-                            <h3 className="h3 text-[var(--color-primary)]">Share this story</h3>
-                            <div className="flex items-center space-x-4">
-                                <span className="text-foreground/60 font-medium">Coming soon</span>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </article>
 
@@ -157,7 +147,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {relatedPosts.length > 0 && (
                 <section className="py-24 bg-[var(--color-bg-light)]">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <h2 className="h2 mb-16 text-center text-[var(--color-primary)]">Related Stories</h2>
+                        <h2 className="h2 mb-16 text-center text-[var(--color-primary)]">{t('related')}</h2>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
                             {relatedPosts.map((relatedPost: any) => (
@@ -180,7 +170,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                                             <h3 className="h4 text-[var(--color-text-primary)] mb-2 group-hover:text-[var(--color-primary-vibrant)] transition-colors">
                                                 {relatedPost.title}
                                             </h3>
-                                            <p className="text-sm text-[var(--color-text-secondary)] opacity-70">{formatDate(relatedPost.publishedAt)}</p>
+                                            <p className="text-sm text-[var(--color-text-secondary)] opacity-70">{formatDate(relatedPost.publishedAt, locale)}</p>
                                         </div>
                                     </div>
                                 </Link>

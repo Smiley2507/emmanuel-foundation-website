@@ -131,7 +131,7 @@ export default function FlutterwavePaymentForm({
         ) : (
           <>
             <Lock size={18} />
-            {t('donate_button', { amount: amount ? new Intl.NumberFormat('en-RW').format(amount) : '0', currency: 'RWF' })}
+            {t('donate_button', { amount: amount ? new Intl.NumberFormat(locale).format(amount) : '0', currency: 'RWF' })}
           </>
         )}
       </button>

@@ -11,6 +11,7 @@ import { VideoFeature } from '@/components/VideoFeature';
 
 export default function AboutPage() {
     const t = useTranslations('About');
+    const a = useTranslations('A11y');
     const videoT = useTranslations('AboutVideo');
     
     const values = [
@@ -53,7 +54,7 @@ export default function AboutPage() {
                             fill
                             sizes="(min-width: 1024px) 50vw, 150vw"
                             src="/images/about-staff-lineup.jpg"
-                            alt="JEF staff team at a community event in Rwanda"
+                            alt={a('about_alt_1')}
                             className="w-full h-full object-cover"
                         />
                     </div>
@@ -174,7 +175,7 @@ export default function AboutPage() {
                             fill
                             sizes="(min-width: 1024px) 50vw, 150vw"
                             src="/images/about-celebration.jpg"
-                            alt="JEF presenting a trophy at a community celebration"
+                            alt={a('about_alt_2')}
                             className="w-full h-full object-cover"
                         />
                     </div>
@@ -236,7 +237,7 @@ export default function AboutPage() {
                             fill
                             sizes="(min-width: 1024px) 50vw, 150vw"
                             src="/images/about-community-event.jpg"
-                            alt="Large community gathering at a JEF sports tournament"
+                            alt={a('about_alt_3')}
                             className="w-full h-full object-cover"
                         />
                     </div>

@@ -10,6 +10,7 @@ import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-
 
 export default function Header() {
     const t = useTranslations('Navigation');
+    const a = useTranslations('A11y');
     const pathname = usePathname();
     const currentLocale = useLocale();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -124,7 +125,7 @@ export default function Header() {
                         <button
                             className={cn("md:hidden p-2 -mr-2 sm:mr-0 focus-visible:outline-none transition-colors", isTransparent ? "text-white" : "text-[var(--color-text-primary)]")}
                             onClick={() => setIsMenuOpen(true)}
-                            aria-label="Open menu"
+                            aria-label={a('open_menu')}
                         >
                             <Menu size={24} />
                         </button>
@@ -157,7 +158,7 @@ export default function Header() {
                                 <button
                                     onClick={() => setIsMenuOpen(false)}
                                     className="p-2 text-[var(--color-text-primary)]"
-                                    aria-label="Close menu"
+                                    aria-label={a('close_menu')}
                                 >
                                     <X size={24} />
                                 </button>

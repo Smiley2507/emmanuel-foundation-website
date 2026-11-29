@@ -6,7 +6,11 @@ import { Link } from '@/lib/navigation';
 import { client } from '@/lib/sanity/client';
 import { postsQuery } from '@/lib/sanity/queries';
 import { getImageUrl } from '@/lib/sanity/image';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { formatDate } from '@/lib/utils';
+import { metadataFor } from '@/lib/metadata';
+
+export const generateMetadata = metadataFor('Blog', '/blog');
 
 // TypeScript interface for blog post
 interface BlogPost {
@@ -42,22 +46,16 @@ async function getPosts(): Promise<BlogPost[]> {
     }
 }
 
-function formatDate(dateString: string) {
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-    });
-}
 
 export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
-    setRequestLocale((await params).locale);
+    const { locale } = await params;
+    setRequestLocale(locale);
+    const t = await getTranslations('Blog');
     const posts = await getPosts();
 
     return (
         <div className="flex flex-col min-h-screen font-sans">
-            <PageHeader title="Blog" subtitle="Stories, insights, and updates from the field." />
+            <PageHeader title={t('header_title')} subtitle={t('header_subtitle')} />
 
             {/* Blog Grid */}
             <section className="py-48 bg-white">
@@ -65,10 +63,10 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                     {posts.length === 0 ? (
                         <div className="text-center py-24">
                             <h3 className="h3 text-[var(--color-primary-vibrant)] mb-4">
-                                No blog posts yet
+                                {t('empty_title')}
                             </h3>
                             <p className="text-xl text-foreground/70">
-                                Check back soon for inspiring stories from the field!
+                                {t('empty_desc')}
                             </p>
                         </div>
                     ) : (
@@ -114,7 +112,7 @@ export default async function BlogPage({ params }: { params: Promise<{ locale: s
                                             <div className="flex items-center text-[13px] font-medium text-[var(--color-text-secondary)] mt-auto pt-4 border-t border-gray-100">
                                                 <div className="flex items-center space-x-2">
                                                     <Calendar size={14} className="opacity-60" />
-                                                    <span>{formatDate(post.publishedAt)}</span>
+                                                    <span>{formatDate(post.publishedAt, locale)}</span>
                                                 </div>
                                             </div>
                                         </div>
