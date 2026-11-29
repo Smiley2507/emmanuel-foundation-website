@@ -16,37 +16,37 @@ export default function ProjectsPage() {
         {
             key: 'p1',
             activityCount: 4,
-            image: '/images/project-community.jpg',
+            image: '/images/programs/community-support.jpg',
         },
         {
             key: 'p2',
             activityCount: 6,
-            image: '/images/project-environment.jpg',
+            image: '/images/programs/environment.jpg',
         },
         {
             key: 'p3',
             activityCount: 5,
-            image: '/images/project-education.jpg',
+            image: '/images/programs/education.jpg',
         },
         {
             key: 'p4',
             activityCount: 4,
-            image: '/images/project-resilience.jpg',
+            image: '/images/programs/water.jpg',
         },
         {
             key: 'p5',
             activityCount: 4,
-            image: '/images/project-social.jpg',
+            image: '/images/programs/health.jpg',
         },
         {
             key: 'p6',
             activityCount: 4,
-            image: '/images/project-youth.jpg',
+            image: '/images/programs/youth.jpg',
         },
         {
             key: 'p7',
             activityCount: 4,
-            image: '/images/project-sport.jpg',
+            image: '/images/programs/sports.jpg',
         },
     ];
 
