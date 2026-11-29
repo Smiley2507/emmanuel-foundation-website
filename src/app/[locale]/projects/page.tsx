@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
 import { Link } from '@/lib/navigation';
 import { AnimateOnScroll } from '@/components/AnimateOnScroll';
+import { FocusAreas } from '@/components/home/FocusAreas';
 import { slideInLeft, slideInRight, fadeUp } from '@/lib/animations';
 import { useTranslations } from 'next-intl';
 
@@ -87,18 +88,21 @@ export default function ProjectsPage() {
                 </div>
             </section>
 
+            {/* Overview: jump to any programme */}
+            <FocusAreas showHeading={false} />
+
             {/* All 7 Programmes */}
             <div className="flex flex-col border-t border-gray-200">
                 {programmes.map((programme, index) => {
                     const isEven = index % 2 === 0;
                     const programmeData = getProgramData(programme);
                     return (
-                        <section key={programmeData.title} className="bg-[var(--color-bg-white)] border-b border-gray-200">
+                        <section key={programmeData.title} id={programme.key} className="bg-[var(--color-bg-white)] border-b border-gray-200 scroll-mt-[72px]">
                             <div className={`flex flex-col lg:flex-row ${isEven ? '' : 'lg:flex-row-reverse'}`}>
-                                <div className="w-full lg:w-1/2 min-h-[480px] lg:border-x border-gray-100 overflow-hidden relative group">
+                                <div className="w-full lg:w-1/2 h-[260px] sm:h-[340px] lg:h-auto lg:min-h-[420px] lg:border-x border-gray-100 overflow-hidden relative group">
                                     <Image
                                         fill
-                                        sizes="(min-width: 1024px) 50vw, 150vw"
+                                        sizes="(min-width: 1024px) 50vw, 100vw"
                                         src={programmeData.image}
                                         alt={programmeData.title}
                                         className="w-full h-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
@@ -106,13 +110,13 @@ export default function ProjectsPage() {
                                     <div className="absolute inset-0 bg-[var(--color-primary-dark)]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-[800ms] pointer-events-none" />
                                 </div>
                                 <div className="w-full lg:w-1/2 flex items-center">
-                                    <div className="py-[40px] px-[24px] lg:py-[80px] lg:px-[64px] max-w-[720px] mx-auto">
+                                    <div className="py-[32px] px-[24px] lg:py-[56px] lg:px-[56px] max-w-[720px] mx-auto">
                                         <AnimateOnScroll variants={isEven ? slideInRight : slideInLeft}>
                                             <span className="text-[20px] font-sans font-bold text-[var(--color-primary-vibrant)] mb-[16px] block tracking-wider drop-shadow-sm">0{index + 1}</span>
-                                            <h2 className="h2 mb-[24px] text-[var(--color-text-primary)]">
+                                            <h2 className="h2 mb-[16px] text-[var(--color-text-primary)]">
                                                 {programmeData.title}
                                             </h2>
-                                            <p className="body-large text-[var(--color-text-secondary)] mb-[32px]">
+                                            <p className="body-large text-[var(--color-text-secondary)] mb-[24px]">
                                                 {programmeData.description}
                                             </p>
                                             
@@ -120,10 +124,10 @@ export default function ProjectsPage() {
                                                 whileInView={{ y: 0, opacity: 1 }}
                                                 initial={{ y: 20, opacity: 0 }}
                                                 viewport={{ once: true }}
-                                                className="bg-[var(--color-bg-light)] p-[32px] rounded-[var(--radius-ui)] border border-[var(--color-border)]"
+                                                className="bg-[var(--color-bg-light)] p-[24px] rounded-[var(--radius-ui)] border border-[var(--color-border)]"
                                             >
-                                                <h3 className="overline-label mb-[16px]">{t('activities_label')}</h3>
-                                                <ul className="space-y-[16px]">
+                                                <h3 className="overline-label mb-[12px]">{t('activities_label')}</h3>
+                                                <ul className="space-y-[10px]">
                                                     {programmeData.activities.map((activity) => (
                                                         <li key={activity} className="flex items-start text-[16px] text-[var(--color-text-secondary)] font-medium">
                                                             <div className="w-[8px] h-[8px] mt-[8px] rounded-full bg-[var(--color-primary-vibrant)] shrink-0 mr-[16px]" />
@@ -229,34 +233,10 @@ export default function ProjectsPage() {
                                             ))}
                                         </div>
                                     </div>
-
-                                    <div className="bg-white/5 p-[32px] rounded-[24px] border border-white/10 backdrop-blur-sm">
-                                        <p className="text-white/60 text-[16px] italic leading-relaxed">
-                                            {t('rusizi_challenges')}
-                                        </p>
-                                    </div>
                                 </div>
                             </div>
                         </AnimateOnScroll>
                     </div>
-
-                    {/* Final Action Buttons at the Bottom */}
-                    <AnimateOnScroll variants={fadeUp}>
-                        <div className="mt-[100px] pt-[80px] border-t border-white/10 flex flex-col items-center space-y-[32px]">
-                            <div className="text-center space-y-4">
-                                <h3 className="h3 text-white">{t('rusizi_cta_title')}</h3>
-                                <p className="body-large text-white/60 max-w-[600px]">{t('rusizi_cta_desc')}</p>
-                            </div>
-                            <div className="flex flex-col sm:flex-row gap-[24px]">
-                                <Link href="/donate" className="btn-primary px-[48px] py-[20px] text-[18px] w-full sm:w-auto">
-                                    {t('btn_support')}
-                                </Link>
-                                <Link href="/contact" className="btn-ghost text-white border-white/30 hover:bg-white/10 px-[48px] py-[20px] text-[18px] w-full sm:w-auto">
-                                    {t('btn_partner')}
-                                </Link>
-                            </div>
-                        </div>
-                    </AnimateOnScroll>
                 </div>
             </section>
 
@@ -268,9 +248,12 @@ export default function ProjectsPage() {
                     <p className="body-large text-white/85">
                         {t('cta_desc')}
                     </p>
-                    <div>
+                    <div className="flex flex-col sm:flex-row justify-center gap-[16px]">
                         <Link href="/donate" className="btn-inverse">
                             {t('cta_btn')}
+                        </Link>
+                        <Link href="/contact?subject=partnership" className="btn-ghost !text-white !border-white/60 hover:!bg-white/10">
+                            {t('btn_partner')}
                         </Link>
                     </div>
                 </div>

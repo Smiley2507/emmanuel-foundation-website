@@ -4,13 +4,22 @@ import { PageHeader } from '@/components/layout/PageHeader';
 import { motion } from 'framer-motion';
 import { Heart, Handshake, Users, Mail, Phone, MapPin } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const FORM_ENDPOINT = 'https://formsubmit.co/info@jef-foundation.org';
+const SUBJECTS = ['donation', 'partnership', 'volunteering', 'media', 'general'];
 
 export default function ContactPage() {
     const t = useTranslations('Contact');
     const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+    const subjectRef = useRef<HTMLSelectElement>(null);
+
+    // Preselect the subject from links like /contact?subject=volunteering (read here, not via
+    // useSearchParams, so the page stays statically rendered)
+    useEffect(() => {
+        const requested = new URLSearchParams(window.location.search).get('subject');
+        if (requested && SUBJECTS.includes(requested) && subjectRef.current) subjectRef.current.value = requested;
+    }, []);
 
     // Submits in the background so visitors stay on the site; the form action remains the no-JS fallback.
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -189,6 +198,7 @@ export default function ContactPage() {
                                     <select
                                         id="subject"
                                         name="subject"
+                                        ref={subjectRef}
                                         className="input-field appearance-none cursor-pointer"
                                         required
                                     >

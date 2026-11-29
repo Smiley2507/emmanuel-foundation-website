@@ -43,15 +43,20 @@
         "area3_title": "Uburezi no Kwigisha Imyuga",
         "area3_desc": "Kwongera amahirwe y'uburezi n'ubumenyi ngiro ku rubyiruko n'abandi batiteje imbere binyuze mu buruse, ubunganizi mu myigire, n'ubufatanye n'ibigo bitanga amahugurwa.",
         "area4_title": "Amazi n'Ubwudahangarwa bw'Abaturage",
-        "area4_desc": "Kubungabunga no gucunga neza umutungo w'amazi binyuze mu mishinga y'amazi rusange, amahugurwa yo kubungabunga ibidukikije, no geza amazi meza ku baturage."
+        "area4_desc": "Kubungabunga no gucunga neza umutungo w'amazi binyuze mu mishinga y'amazi rusange, amahugurwa yo kubungabunga ibidukikije, no geza amazi meza ku baturage.",
+        "area5_title": "Ubuzima, Imirire n'Isuku",
+        "area5_desc": "Guteza imbere ubuzima bw'abaturage binyuze mu bukangurambaga bw'isuku n'isukura, kwigisha imirire myiza, no kwegera abaturage babikeneye cyane.",
+        "area6_title": "Kongerera Ubushobozi Urubyiruko",
+        "area6_desc": "Gushora imari mu buyobozi, kwihangira imirimo, n'uruhare rw'urubyiruko mu iterambere kugira ngo ruyobore imiryango yarwo.",
+        "area7_title": "Imikino n'Imibereho Myiza",
+        "area7_desc": "Guhuza abaturage binyuze mu mikino idaheza, amarushanwa y'urubyiruko, n'ubukangurambaga buhuza imikino n'ubutumwa bw'ubuzima."
     },
     "Stats": {
-        "stat1_label": "Porogaramu ziri gukorwa",
-        "stat2_label": "Abagenerwabikorwa",
-        "stat3_label": "Igihe umushinga wa mbere uzamara",
-        "stat3_prefix": "Amezi ",
-        "stat3_suffix": "",
-        "stat4_label": "Yashinzwe mu Rwanda",
+        "stat1_label": "Porogaramu: ubuzima, ibidukikije, uburezi n'ibindi",
+        "stat2_value": "Rusizi",
+        "stat2_label": "Akarere — aho dutangiriye ibikorwa",
+        "stat3_label": "Abagenerwabikorwa bateganyijwe mu mushinga wa mbere",
+        "stat4_label": "Umuryango ukiri muto ufite icyerekezo kirambye",
         "stat4_prefix": "Est. "
     },
     "Impact": {
@@ -242,16 +247,12 @@
         "rusizi_formal_desc1": "Jeannine & Emmanuel Foundation (JEF), ku bufatanye na Paruwasi ya Mashyuza, Akarere ka Rusizi, n’Umurenge wa Muganza, yateguye umushinga ‘Community Based Solid Waste Management for Livelihoods Improvement’. Uyu mushinga watekerejwe nk’icyitegererezo cyo kugerageza, kwigiraho, no kwagura uburyo burambye bwo guhindura imyanda ubukungu mu cyaro cy’u Rwanda.",
         "rusizi_formal_desc2": "Uyu mushinga uje gukemura ibibazo bifitanye isano birimo ubushomeri mu rubyiruko, guhejwa mu muryango, imicungire mibi y’imyanda, kwangirika kw’ibidukikije, n’uburyo buke bwo kubona serivisi z’ibanze. Wibanda ku rubyiruko rwavuye mu mashuri, abakobwa babyariye iwabo, n’ababana n’ubumuga bwo kutumva no kutavuga, mu gihe ushyira imbere uruhare rw’ingo n’abana b’amashuri nk’abakozi b’impinduka z’igihe kirekire mu myitwarire.",
         "rusizi_formal_desc3": "Binyuze mu gukusanya imyanda, kuyitandukanya, gukora ifumbire y’imborera, ubufatanye mu gutunganya imyanda, no kwigisha ibidukikije mu mashuri, uyu mushinga uzahanga imirimo ibungabunga ibidukikije, uteze imbere ubuzima bw’abaturage, ukomereze imibereho y’abaturage b’aho, kandi uteze imbere umuco wo kwita ku bidukikije guhera mu ngo kugeza mu mashuri.",
-        "btn_support": "Shyigikira uyu Mushinga",
         "btn_partner": "Ba Umufatanyabikorwa",
         "cta_title": "Dufashe Gutangira iyi Mishinga",
         "cta_desc": "Nk'umuryango mushya, dusoje inyigo y'imishinga kandi dushaka abafatanyabikorwa n'abaterankunga bemera impinduka. Inkunga yawe ni yo ituma iyi mishinga iva mu mpapuro igashyirwa mu bikorwa.",
         "cta_btn": "Tanga Inkunga yo Gushyigikira uyu Mushinga",
         "rusizi_location_label": "Aho biherereye",
-        "rusizi_location": "Akarere ka Rusizi, Rwanda",
-        "rusizi_challenges": "Uyu mushinga ukemura ibibazo bifitanye isano by'ubushomeri mu rubyiruko, guhezwa mu muryango, imicungire mibi y'imyanda no kwangirika kw'ibidukikije.",
-        "rusizi_cta_title": "Witeguye kugira icyo uhindura?",
-        "rusizi_cta_desc": "Ifatanye natwe mu Karere ka Rusizi duhindure imyanda ubukungu kandi tugire uruhare rurambye ku baturage."
+        "rusizi_location": "Akarere ka Rusizi, Rwanda"
     },
     "Contact": {
         "header_title": "Kutwandikira",

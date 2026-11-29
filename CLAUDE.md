@@ -21,6 +21,7 @@ Marketing site for the Jeannine & Emmanuel Foundation (Rwanda non-profit). Next.
 - **Images**: use `next/image` with `fill` + `sizes` (parent must be `relative`). For `object-cover` images in tall containers, `sizes` must cover the cropped width, not just the viewport (see `HeroSlideshow`). `cdn.sanity.io` is allowed in `next.config.ts`.
 - **Donations**: `src/components/donate/` runs the Flutterwave client flow (`NEXT_PUBLIC_FLW_PUBLIC_KEY`); the success page (`donate/success/page.tsx`, a server component) verifies `transaction_id` + `tx_ref` with Flutterwave via `verifyDonation` in `src/lib/flutterwave.ts` (`FLW_SECRET_KEY`) before thanking the donor. Nothing is persisted. Amounts are in RWF.
 - **Accessibility conventions**: CTA links put the `btn-*` class on the `Link` itself (never a `<button>` inside a link). Framer animations respect reduced motion via `<MotionConfig reducedMotion="user">` in the layout. The contact form posts to FormSubmit's AJAX endpoint and shows the result inline (`contact/page.tsx`).
+- **Programmes**: 7 programmes (`Projects.p1…p7` long copy, `FocusAreas.area1…7` short copy). `FocusAreas` is the shared 7-card grid (home + top of Programs page) linking to section anchors `/projects#p1…#p7`. Contact links can preselect the form subject with `?subject=donation|partnership|volunteering|media|general`.
 - Shared animation variants (`fadeUp`, `fadeIn`, `staggerContainer`) are in `src/lib/animations.ts`; `cn()` (clsx + tailwind-merge) is in `src/lib/utils.ts`.
 
 ## Content rules

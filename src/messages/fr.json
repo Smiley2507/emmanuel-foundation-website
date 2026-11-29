@@ -43,15 +43,20 @@
         "area3_title": "Éducation et Formation Professionnelle",
         "area3_desc": "Élargir l'accès à l'éducation et aux compétences pratiques pour les jeunes et les groupes défavorisés grâce à des bourses, du mentorat et des partenariats avec les centres de formation.",
         "area4_title": "Eau et Résilience Communautaire",
-        "area4_desc": "Protéger et gérer durablement les ressources en eau à travers divers projets communautaires, des formations sur la conservation et l'accès à l'eau potable."
+        "area4_desc": "Protéger et gérer durablement les ressources en eau à travers divers projets communautaires, des formations sur la conservation et l'accès à l'eau potable.",
+        "area5_title": "Santé, Nutrition et Hygiène",
+        "area5_desc": "Améliorer la santé communautaire grâce à des campagnes d'hygiène et d'assainissement, à l'éducation nutritionnelle et à des actions de proximité.",
+        "area6_title": "Autonomisation et Leadership des Jeunes",
+        "area6_desc": "Investir dans le leadership, l'entrepreneuriat et l'engagement civique des jeunes pour qu'ils fassent avancer leurs communautés.",
+        "area7_title": "Sport et Bien-être Social",
+        "area7_desc": "Rassembler les communautés grâce au sport inclusif, aux tournois de jeunes et aux campagnes qui associent le jeu à des messages de santé."
     },
     "Stats": {
-        "stat1_label": "Programmes actifs",
-        "stat2_label": "Bénéficiaires ciblés",
-        "stat3_label": "Durée du 1er projet",
-        "stat3_prefix": "",
-        "stat3_suffix": " mois",
-        "stat4_label": "Fondée au Rwanda",
+        "stat1_label": "Programmes : santé, environnement, éducation et plus",
+        "stat2_value": "Rusizi",
+        "stat2_label": "District — notre première zone d'intervention",
+        "stat3_label": "Bénéficiaires directs ciblés par notre premier projet",
+        "stat4_label": "Une jeune fondation avec une vision à long terme",
         "stat4_prefix": "Est. "
     },
     "Impact": {
@@ -242,16 +247,12 @@
         "rusizi_formal_desc1": "La Fondation Jeannine & Emmanuel (JEF), en partenariat avec la paroisse de Mashyuza, le district de Rusizi et le secteur de Muganza, propose un projet de gestion communautaire des déchets solides pour l'amélioration des moyens de subsistance, conçu comme une initiative pilote pour tester, apprendre et étendre un modèle durable de transformation des déchets en richesse dans le Rwanda rural.",
         "rusizi_formal_desc2": "Le projet s'attaque aux défis interconnectés du chômage des jeunes, de l'exclusion sociale, de la mauvaise gestion des déchets, de la dégradation de l'environnement et de l'accès limité aux services de base. Il cible les jeunes non scolarisés, les mères adolescentes et les personnes ayant des déficiences auditives et de la parole, tout en impliquant activement les ménages et les écoliers comme agents de changement de comportement à long terme.",
         "rusizi_formal_desc3": "Grâce à la collecte des déchets, au tri, à la production de compost, aux partenariats de recyclage et à l'éducation environnementale en milieu scolaire, le projet créera des emplois verts, améliorera la santé publique, renforcera les moyens de subsistance locaux et promouvra une culture de responsabilité environnementale des ménages aux écoles.",
-        "btn_support": "Soutenir ce projet",
         "btn_partner": "Devenir partenaire",
         "cta_title": "Aidez-nous à lancer nos premiers programmes",
         "cta_desc": "En tant que nouvelle fondation aux objectifs ambitieux, nous avons besoin de partenaires, de donateurs et de bénévoles qui croient au changement impulsé par la communauté. Votre soutien — quel qu'en soit le niveau — aide à transformer ces programmes de plans en impacts réels.",
         "cta_btn": "Faites un don pour soutenir notre travail",
         "rusizi_location_label": "Lieu",
-        "rusizi_location": "District de Rusizi, Rwanda",
-        "rusizi_challenges": "Le projet répond aux défis interconnectés du chômage des jeunes, de l'exclusion sociale, de la mauvaise gestion des déchets et de la dégradation de l'environnement.",
-        "rusizi_cta_title": "Prêt à faire la différence ?",
-        "rusizi_cta_desc": "Rejoignez-nous dans le district de Rusizi pour transformer les déchets en richesse et créer un impact durable pour la communauté."
+        "rusizi_location": "District de Rusizi, Rwanda"
     },
     "Contact": {
         "header_title": "Contactez-Nous",

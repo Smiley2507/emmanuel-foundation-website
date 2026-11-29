@@ -43,15 +43,20 @@
         "area3_title": "Education & Vocational Training",
         "area3_desc": "Expanding access to education and practical skills for youth and disadvantaged groups through scholarships, mentorship, and partnerships with training institutions.",
         "area4_title": "Water & Community Resilience",
-        "area4_desc": "Protecting and sustainably managing water resources through community water projects, conservation training, and safe water access support."
+        "area4_desc": "Protecting and sustainably managing water resources through community water projects, conservation training, and safe water access support.",
+        "area5_title": "Health, Nutrition & Hygiene",
+        "area5_desc": "Improving community health through hygiene and sanitation campaigns, nutrition education, and outreach in the communities that need it most.",
+        "area6_title": "Youth Empowerment & Leadership",
+        "area6_desc": "Investing in young people's leadership, entrepreneurship, and civic engagement so they can lead their communities forward.",
+        "area7_title": "Sports & Social Well-Being",
+        "area7_desc": "Bringing communities together through inclusive sport, youth tournaments, and campaigns that pair play with health and social messages."
     },
     "Stats": {
-        "stat1_label": "Active Programmes",
-        "stat2_label": "Targeted beneficiaries",
-        "stat3_label": "Duration of first project",
-        "stat3_prefix": "",
-        "stat3_suffix": " months",
-        "stat4_label": "Founded in Rwanda",
+        "stat1_label": "Programs across health, environment, education & more",
+        "stat2_value": "Rusizi",
+        "stat2_label": "District — our first operational focus area",
+        "stat3_label": "Targeted direct beneficiaries in our first project",
+        "stat4_label": "A young foundation with a long-term vision",
         "stat4_prefix": "Est. "
     },
     "Impact": {
@@ -242,16 +247,12 @@
         "rusizi_formal_desc1": "Jeannine & Emmanuel Foundation (JEF), in partnership with Mashyuza Parish, Rusizi District, and Muganza Sector, proposes a Community-based Solid Waste Management for Livelihoods Improvement Project, designed as a pilot initiative to test, learn, and scale a sustainable waste to wealth model in rural Rwanda.",
         "rusizi_formal_desc2": "The project addresses interconnected challenges of youth unemployment, social exclusion, poor waste management, environmental degradation, and limited access to basic services. It targets out-of-school youth, teen mothers, and persons with hearing and speech disabilities, while actively engaging households and school children as agents of long term behavioral change.",
         "rusizi_formal_desc3": "Through waste collection, segregation, compost production, recycling partnerships, and school-based environmental education, the project will create green jobs, improve public health, strengthen local livelihoods, and promote a culture of environmental responsibility from households to schools.",
-        "btn_support": "Support This Project",
         "btn_partner": "Partner With Us",
         "cta_title": "Help Launch Our First Programs",
         "cta_desc": "As a new foundation with ambitious goals, we need partners, donors, and volunteers who believe in community-driven change. Your support — at any level — helps turn these programmes from plans into impact.",
         "cta_btn": "Donate to Support Our Work",
         "rusizi_location_label": "Location",
-        "rusizi_location": "Rusizi District, Rwanda",
-        "rusizi_challenges": "The project addresses interconnected challenges of youth unemployment, social exclusion, poor waste management, and environmental degradation.",
-        "rusizi_cta_title": "Ready to make a difference?",
-        "rusizi_cta_desc": "Join us in Rusizi District to turn waste into wealth and create lasting impact for the community."
+        "rusizi_location": "Rusizi District, Rwanda"
     },
     "Contact": {
         "header_title": "Contact Us",

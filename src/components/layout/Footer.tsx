@@ -65,9 +65,9 @@ export default function Footer() {
                         <ul className="space-y-3">
                             {[
                                 { name: t('link_support_donate'), href: '/donate' },
-                                { name: t('link_volunteer'), href: '/contact' },
-                                { name: t('link_partnerships'), href: '/contact' },
-                                { name: t('link_work'), href: '/contact' }
+                                { name: t('link_volunteer'), href: '/contact?subject=volunteering' },
+                                { name: t('link_partnerships'), href: '/contact?subject=partnership' },
+                                { name: t('link_work'), href: '/contact?subject=general' }
                             ].map((item) => (
                                 <li key={item.name}>
                                     <Link
